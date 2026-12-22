@@ -819,7 +819,7 @@ let ultimaVinheta = "";
 function tocarVinheta(depois) {
   falandoProgramete = true;
   const volumeAntes = audio.volume;
-  const alvo = Math.min(volumeAntes, 0.12);
+  const alvo = volumeAntes * 0.4;  /* musica de fundo audivel, voz por cima */
   let passo = 0;
   const baixar = setInterval(() => {
     passo++;
@@ -859,7 +859,7 @@ function vigiarGrade(){
       if (modoAutomatico && !pausouNaMao) {
         tocarGradeAutomatica();
         ultimaVinheta = d.getHours() + ":00";
-        setTimeout(() => { if (modoAutomatico && !pausouNaMao && tocando) tocarVinheta(); }, 2500);
+        setTimeout(() => { if (modoAutomatico && !pausouNaMao && tocando) tocarVinheta(); }, 5000);
       }
     });
     return;
