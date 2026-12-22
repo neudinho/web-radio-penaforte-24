@@ -314,7 +314,7 @@
   <!-- ===== OUTRAS RÁDIOS ===== -->
   <section id="outras-radios">
     <button class="btn-outras" id="btnOutras" aria-expanded="false">
-      📡 Outras rádios <span class="qtd">19 estações</span>
+      📡 Outras rádios <span class="qtd">24 estações</span>
       <span class="seta">▼</span>
     </button>
     <div class="radios fechada" id="listaRadios" style="margin-top:10px"></div>
@@ -365,13 +365,18 @@ const CONFIG = {
 
 /* ===== Programação (editar os horários/nomes aqui) ===== */
 const PROGRAMACAO = [
-  { ini: 0,  fim: 5,  nome: "Madrugada Penaforte", det: "Modão e música romântica pra acompanhar a noite" },
-  { ini: 5,  fim: 8,  nome: "Acorda Penaforte",    det: "Forró, notícias e previsão do tempo pra começar o dia" },
-  { ini: 8,  fim: 12, nome: "Manhã da Cidade",     det: "Sucessos, aniversariantes e utilidade pública" },
-  { ini: 12, fim: 14, nome: "Almoço com Música",   det: "Sertanejo e as propagandas das lojas da cidade" },
-  { ini: 14, fim: 18, nome: "Tarde Penaforte",     det: "Forró das antigas, piseiro e sucessos da tarde" },
-  { ini: 18, fim: 21, nome: "Noite da Cidade",     det: "Sucessos do momento e esporte" },
-  { ini: 21, fim: 24, nome: "Boa Noite Penaforte", det: "Românticas e palavra de fé pra fechar o dia" }
+  { ini: 0,  fim: 2,  nome: "Flashback Internacional", det: "Clássicos internacionais" },
+  { ini: 2,  fim: 4,  nome: "Românticas Antigas",      det: "Românticas de ontem" },
+  { ini: 4,  fim: 6,  nome: "Música Religiosa",        det: "Gospel e fé" },
+  { ini: 6,  fim: 8,  nome: "Forró das Antigas",       det: "Forró pé de serra e clássicos" },
+  { ini: 8,  fim: 10, nome: "Sertanejo",               det: "Sertanejo e modão" },
+  { ini: 10, fim: 12, nome: "Piseiro e Forró Atual",   det: "Piseiro e forró do momento" },
+  { ini: 12, fim: 14, nome: "MPB",                     det: "Música popular brasileira" },
+  { ini: 14, fim: 16, nome: "Pagode e Samba",          det: "Pagode e samba pra animar a tarde" },
+  { ini: 16, fim: 18, nome: "Brega e Seresta",         det: "Brega e seresta" },
+  { ini: 18, fim: 20, nome: "Forró Eletrônico",        det: "Forró eletrônico e atual" },
+  { ini: 20, fim: 22, nome: "Anos 80 e 90",            det: "Sucessos dos anos 80 e 90" },
+  { ini: 22, fim: 24, nome: "Músicas Românticas",      det: "Românticas pra fechar a noite" }
 ];
 
 /* ===== Relógio de Penaforte (America/Sao_Paulo) ===== */
@@ -467,7 +472,12 @@ const OUTRAS_RADIOS = [
   ["Antena 1 94.7 FM","São Paulo/SP","https://hd-antena1.crossradio.com.br/stream/2;"],
   ["Rádio Saudade 99.7 FM","Santos/SP","https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac"],
   ["Salgueiro FM 102.9","Salgueiro/PE","https://stm1.matutos.com.br:9144/stream"],
-  ["Rádio Asa Branca 91.5 FM","Salgueiro/PE","https://player.srvaudio.com.br/player-ssl/10636"]
+  ["Rádio Asa Branca 91.5 FM","Salgueiro/PE","https://player.srvaudio.com.br/player-ssl/10636"],
+  ["Pagode e Samba 24h","Música 24 horas","https://stm15.xcast.com.br:12534/;"],
+  ["Piseiro e Forró Atual 24h","Música 24 horas","https://stm30.xcast.com.br:10668/stream"],
+  ["MPB 24h","Música 24 horas","https://playerservices.streamtheworld.com/api/livestream-redirect/ALPHAMPBAAC.aac"],
+  ["Anos 80 e 90 24h","Música 24 horas","https://cast.mgtradio.net/radio/8100/aac"],
+  ["Flashback 24h","Música 24 horas","https://server01.ouvir.radio.br:8018/stream"]
 ];
 const audio = document.getElementById("audio");
 const btnPlay = document.getElementById("btnPlay");
@@ -647,27 +657,34 @@ if (CONFIG.streamUrl) {
    Dentro de cada bloco, a estação troca de hora em hora.
    ============================================================ */
 const GRADE_AUTOMATICA = [
-  { ini: 0,  fim: 3,  nome: "Madrugada Romântica", estilo: "Românticas e saudade",
-    estacoes: [16, 15, 1] },              /* Saudade, Antena 1, Brega */
-  { ini: 3,  fim: 6,  nome: "Fé na Madrugada", estilo: "Católica e palavra de fé",
-    estacoes: [5, 3, 6] },                /* Canção Nova, Católica, Santíssima */
-  { ini: 6,  fim: 9,  nome: "Acorda Penaforte", estilo: "Forró e rádios da região",
-    estacoes: [0, 17, 18] },              /* Forró das Antigas, Salgueiro, Asa Branca */
-  { ini: 9,  fim: 12, nome: "Manhã Sertaneja", estilo: "Sertanejo e sucessos da região",
-    estacoes: [2, 18, 17] },              /* Sertaneja Pop, Asa Branca, Salgueiro */
-  { ini: 12, fim: 15, nome: "Tarde Gospel", estilo: "Gospel e fé",
-    estacoes: [4, 3, 5] },                /* Gospel FM, Católica, Canção Nova */
-  { ini: 15, fim: 18, nome: "Tarde de Brega e Forró", estilo: "Brega, forró e saudade",
-    estacoes: [1, 0, 16] },               /* Brega, Forró das Antigas, Saudade */
-  { ini: 18, fim: 21, nome: "Jornal da Noite", estilo: "Notícias e esporte",
-    estacoes: [13, 11, 14] },             /* BandNews, Jovem Pan News, Grenal */
-  { ini: 21, fim: 24, nome: "Noite da Cidade", estilo: "Notícias, esporte e românticas",
-    estacoes: [8, 7, 15] }                /* Bandeirantes, Gaúcha, Antena 1 */
+  { ini: 0,  fim: 2,  nome: "Flashback Internacional", estilo: "Clássicos internacionais",
+    estacoes: [23, 15] },                 /* Flashback 24h, Antena 1 */
+  { ini: 2,  fim: 4,  nome: "Românticas Antigas", estilo: "Românticas de ontem",
+    estacoes: [16, 1] },                  /* Saudade, Brega */
+  { ini: 4,  fim: 6,  nome: "Música Religiosa", estilo: "Gospel e fé",
+    estacoes: [4, 5] },                   /* Gospel FM, Canção Nova */
+  { ini: 6,  fim: 8,  nome: "Forró das Antigas", estilo: "Forró pé de serra e clássicos",
+    estacoes: [0, 18] },                  /* Forró das Antigas, Asa Branca */
+  { ini: 8,  fim: 10, nome: "Sertanejo", estilo: "Sertanejo e modão",
+    estacoes: [2, 17] },                  /* Sertaneja Pop, Salgueiro */
+  { ini: 10, fim: 12, nome: "Piseiro e Forró Atual", estilo: "Piseiro e forró do momento",
+    estacoes: [20, 18] },                 /* Piseiro 24h, Asa Branca */
+  { ini: 12, fim: 14, nome: "MPB", estilo: "Música popular brasileira",
+    estacoes: [21, 15] },                 /* MPB 24h, Antena 1 */
+  { ini: 14, fim: 16, nome: "Pagode e Samba", estilo: "Pagode e samba pra animar a tarde",
+    estacoes: [19, 19] },                 /* Pagode e Samba 24h */
+  { ini: 16, fim: 18, nome: "Brega e Seresta", estilo: "Brega e seresta",
+    estacoes: [1, 16] },                  /* Brega, Saudade */
+  { ini: 18, fim: 20, nome: "Forró Eletrônico", estilo: "Forró eletrônico e atual",
+    estacoes: [20, 17] },                 /* Piseiro/Forró 24h, Salgueiro */
+  { ini: 20, fim: 22, nome: "Anos 80 e 90", estilo: "Sucessos dos anos 80 e 90",
+    estacoes: [22, 16] },                 /* Anos 80/90 24h, Saudade */
+  { ini: 22, fim: 24, nome: "Músicas Românticas", estilo: "Românticas pra fechar a noite",
+    estacoes: [16, 15] }                  /* Saudade, Antena 1 */
 ];
 /* Estações de notícias que também fazem parte da grade em rodízio
    de meia em meia hora no bloco Jornal da Noite: Tupi (9),
    Itatiaia (10) e CBN (12) entram alternando com as do bloco. */
-const RODIZIO_NOTICIAS = [13, 9, 11, 10, 12, 14];
 
 let modoAutomatico = true;      /* começa na grade automática */
 let ultimaHoraAnunciada = -1;   /* evita repetir a hora certa */
@@ -679,10 +696,6 @@ function blocoDaGrade(d){
 }
 function estacaoDaGrade(d){
   const bloco = blocoDaGrade(d);
-  if (bloco.nome === "Jornal da Noite") {
-    const meia = Math.floor((d.getMinutes() + (d.getHours() - bloco.ini) * 60) / 30);
-    return RODIZIO_NOTICIAS[meia % RODIZIO_NOTICIAS.length];
-  }
   return bloco.estacoes[(d.getHours() - bloco.ini) % bloco.estacoes.length];
 }
 function montarGrade(){
