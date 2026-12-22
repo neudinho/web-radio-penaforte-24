@@ -184,6 +184,34 @@
   .btn-troca:active{transform:scale(.95)}
   .vol{justify-content:center; margin-top:16px; color:#bcd6ff}
   .vol input[type=range]{width:min(420px,72vw); accent-color:#00c2ff}
+
+  /* ===== Cartão do tempo caprichado ===== */
+  .tempo-card{position:relative; overflow:hidden; border-radius:24px; padding:22px 20px 18px;
+    background:linear-gradient(160deg,#0b5ed7 0%, #083a8f 45%, #041233 100%);
+    border:1px solid #2f8cff; box-shadow:0 0 26px rgba(0,140,255,.45), 0 18px 40px rgba(0,0,0,.5)}
+  .tempo-card::before{content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+    right:-110px; top:-150px; background:radial-gradient(circle, rgba(255,213,0,.85), rgba(255,140,0,.35) 45%, transparent 70%)}
+  .tempo-topo{position:relative; display:flex; align-items:center; gap:18px}
+  .tempo-icone{font-size:74px; line-height:1; filter:drop-shadow(0 6px 18px rgba(255,190,0,.75));
+    animation:tempoFlutua 3.2s ease-in-out infinite}
+  @keyframes tempoFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .tempo-cidade{font-size:13px; font-weight:900; letter-spacing:2px; color:#ffe45e}
+  .tempo-temp{font-size:76px; font-weight:900; line-height:1; color:#fff;
+    text-shadow:0 4px 22px rgba(0,60,180,.8)}
+  .tempo-desc{font-size:17px; font-weight:700; color:#d9ecff; margin-top:2px}
+  .tempo-chips{position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px}
+  @media(max-width:520px){.tempo-chips{grid-template-columns:repeat(2,1fr)}}
+  .chip{background:rgba(2,16,52,.55); border:1px solid rgba(120,200,255,.45);
+    border-radius:16px; padding:11px 12px; text-align:center; backdrop-filter:blur(4px)}
+  .chip .c-ico{font-size:21px}
+  .chip .c-val{font-size:18px; font-weight:900; color:#fff; margin:2px 0 1px}
+  .chip .c-rot{font-size:11.5px; font-weight:700; letter-spacing:.6px; color:#a9d4ff; text-transform:uppercase}
+  .tempo-fonte{position:relative; margin-top:13px; font-size:12px; color:#a9d4ff; text-align:center}
+  /* Aviso de ativar o som (autoplay) */
+  #avisoSom{position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:20;
+    background:linear-gradient(135deg,#ffd400,#ff8a00); color:#1a1200; font-weight:900; font-size:16px;
+    border:none; border-radius:999px; padding:15px 26px; cursor:pointer;
+    box-shadow:0 12px 34px rgba(255,150,0,.65); animation:pulse 1.4s infinite; display:none}
 </style>
 </head>
 <body>
@@ -216,15 +244,27 @@
     <audio id="audio" preload="none"></audio>
   </div>
 
-  <!-- ===== TEMPO + HORA CERTA ===== -->
+  <!-- ===== TEMPO EM PENAFORTE (só na tela, 24 horas) ===== -->
   <section>
     <h2>🌤️ Tempo em Penaforte</h2>
-    <div class="card weather">
-      <div>
-        <div class="temp" id="tempAtual">--°</div>
-        <div style="color:var(--muted);font-size:13px" id="tempDesc">carregando…</div>
+    <div class="tempo-card">
+      <div class="tempo-topo">
+        <div class="tempo-icone" id="tempIcone">☀️</div>
+        <div>
+          <div class="tempo-cidade">PENAFORTE-CE • AGORA</div>
+          <div class="tempo-temp" id="tempAtual">--°</div>
+          <div class="tempo-desc" id="tempDesc">carregando…</div>
+        </div>
       </div>
-      <div class="desc" id="tempDetalhes">Buscando a previsão de hoje…</div>
+      <div class="tempo-chips">
+        <div class="chip"><div class="c-ico">🔺</div><div class="c-val" id="tempMax">--°</div><div class="c-rot">Máxima hoje</div></div>
+        <div class="chip"><div class="c-ico">🔻</div><div class="c-val" id="tempMin">--°</div><div class="c-rot">Mínima hoje</div></div>
+        <div class="chip"><div class="c-ico">🌧️</div><div class="c-val" id="tempChuva">--%</div><div class="c-rot">Chance de chuva</div></div>
+        <div class="chip"><div class="c-ico">💧</div><div class="c-val" id="tempUmidade">--%</div><div class="c-rot">Umidade do ar</div></div>
+        <div class="chip"><div class="c-ico">🌬️</div><div class="c-val" id="tempVento">-- km/h</div><div class="c-rot">Vento</div></div>
+        <div class="chip"><div class="c-ico">🌇</div><div class="c-val" id="tempPorDoSol">--:--</div><div class="c-rot">Pôr do sol</div></div>
+      </div>
+      <div class="tempo-fonte">Atualizando sozinho a cada 30 minutos • Open-Meteo</div>
     </div>
   </section>
 
@@ -387,13 +427,18 @@ async function carregarTempo(){
       porDoSol: d.sunset[0].slice(11, 16) };
     document.getElementById("tempAtual").textContent = tempoAtual.temp + "°";
     document.getElementById("tempDesc").textContent = tempoAtual.desc;
-    document.getElementById("tempDetalhes").innerHTML =
-      "Máxima de <b>" + tempoAtual.max + "°</b> e mínima de <b>" + tempoAtual.min + "°</b> hoje.<br>" +
-      "Chance de chuva: <b>" + tempoAtual.chuva + "%</b> • Umidade: <b>" + c.relative_humidity_2m + "%</b><br>" +
-      "Vento: <b>" + Math.round(c.wind_speed_10m) + " km/h</b> • Pôr do sol às <b>" + tempoAtual.porDoSol + "</b>";
+    const cod = c.weather_code;
+    document.getElementById("tempIcone").textContent =
+      cod === 0 ? "☀️" : cod <= 2 ? "🌤️" : cod === 3 ? "☁️" :
+      (cod === 45 || cod === 48) ? "🌫️" : cod >= 95 ? "⛈️" : "🌧️";
+    document.getElementById("tempMax").textContent = tempoAtual.max + "°";
+    document.getElementById("tempMin").textContent = tempoAtual.min + "°";
+    document.getElementById("tempChuva").textContent = tempoAtual.chuva + "%";
+    document.getElementById("tempUmidade").textContent = c.relative_humidity_2m + "%";
+    document.getElementById("tempVento").textContent = Math.round(c.wind_speed_10m) + " km/h";
+    document.getElementById("tempPorDoSol").textContent = tempoAtual.porDoSol;
   }catch(e){
-    document.getElementById("tempDesc").textContent = "sem conexão agora";
-    document.getElementById("tempDetalhes").textContent = "Não consegui buscar a previsão. Confira sua internet.";
+    document.getElementById("tempDesc").textContent = "sem conexão agora — confira sua internet";
   }
 }
 carregarTempo();
@@ -474,12 +519,31 @@ function tocarStream(url, titulo, sub){
      rádio recusam o endereço com "?t=..." e não tocam. */
   audio.src = url;
   audio.load();
+  audio.muted = false;
   audio.play().then(() => {
     document.getElementById("nowSub").textContent = sub;
     setTocando(true);
-  }).catch(() => {
-    document.getElementById("nowSub").textContent = "Não consegui sintonizar agora. Confira a internet ou tente outra estação.";
-    setTocando(false);
+  }).catch(erro => {
+    if (erro && erro.name === "NotAllowedError") {
+      /* O celular bloqueia som automático: começa mudo (ele aceita)
+         e o som entra no primeiro toque em qualquer lugar da tela. */
+      audio.muted = true;
+      audio.play().then(() => {
+        document.getElementById("nowSub").textContent = sub;
+        setTocando(true);
+        const aviso = document.getElementById("avisoSom");
+        aviso.style.display = "block";
+        const ativar = () => {
+          audio.muted = false;
+          aviso.style.display = "none";
+          document.removeEventListener("pointerdown", ativar);
+        };
+        document.addEventListener("pointerdown", ativar);
+      }).catch(() => setTocando(false));
+    } else {
+      document.getElementById("nowSub").textContent = "Não consegui sintonizar agora. Confira a internet ou tente outra estação.";
+      setTocando(false);
+    }
   });
 }
 function tocarNossaRadio(){
@@ -782,5 +846,6 @@ setInterval(rodarAnuncios, 6000);
 montarProgramacao();
 setInterval(montarProgramacao, 60 * 1000);
 </script>
+<button id="avisoSom">🔊 Toque para ativar o som</button>
 </body>
 </html>
