@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Rádio Penaforte 24 — A voz da nossa cidade</title>
+<meta name="description" content="Web Rádio Penaforte 24: música, hora certa, previsão do tempo e notícias de Penaforte-CE, 24 horas no ar. ND Produções.">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111936; --card:#161f42; --card2:#1b2752;
+    --txt:#f4f6ff; --muted:#a9b4d8; --line:#2a3768;
+    --accent:#ffb300; --accent2:#ff5722; --green:#2ee06f; --red:#ff3b57;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(900px 500px at 80% -10%, #24306b 0%, transparent 60%),
+               radial-gradient(700px 420px at -10% 10%, #3a1c5e 0%, transparent 55%),
+               linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--txt); min-height:100vh; padding-bottom:86px}
+  a{color:inherit}
+  .wrap{max-width:760px; margin:0 auto; padding:16px 14px 8px}
+
+  /* ===== Topo ===== */
+  header{display:flex; align-items:center; gap:12px; padding:6px 2px 14px}
+  .logo{width:58px; height:58px; border-radius:16px; flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:24px; color:#1a1200; box-shadow:0 8px 24px rgba(255,140,0,.35)}
+  header h1{margin:0; font-size:24px; line-height:1.1; letter-spacing:.2px}
+  header p{margin:2px 0 0; color:var(--muted); font-size:13.5px}
+  .live{margin-left:auto; text-align:right; flex:0 0 auto}
+  .live .badge{display:inline-flex; align-items:center; gap:6px; background:rgba(255,59,87,.15);
+    border:1px solid rgba(255,59,87,.55); color:#ffb3c0; font-weight:800; font-size:12px;
+    padding:5px 10px; border-radius:999px; letter-spacing:1px}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .live .clock{margin-top:6px; font-size:13px; color:var(--muted)}
+  .live .clock b{color:var(--txt); font-size:15px}
+
+  /* ===== Player ===== */
+  .player{background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--line); border-radius:24px; padding:20px 18px 16px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45); text-align:center}
+  .now-label{font-size:12px; letter-spacing:2px; color:var(--accent); font-weight:800}
+  .now-title{font-size:21px; font-weight:800; margin:6px 0 2px; min-height:26px}
+  .now-sub{color:var(--muted); font-size:14px; min-height:19px}
+  .eq{display:flex; gap:4px; justify-content:center; align-items:flex-end; height:44px; margin:16px 0 6px}
+  .eq span{width:6px; border-radius:3px; background:linear-gradient(180deg,var(--accent),var(--accent2));
+    height:8px; transition:height .18s}
+  .eq.playing span{animation:eq 0.9s ease-in-out infinite}
+  .eq span:nth-child(2n){animation-delay:.15s}.eq span:nth-child(3n){animation-delay:.3s}
+  .eq span:nth-child(4n){animation-delay:.45s}.eq span:nth-child(5n){animation-delay:.6s}
+  @keyframes eq{0%,100%{height:10px}50%{height:42px}}
+  .controls{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:8px}
+  .play{width:84px;height:84px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#1a1200;
+    font-size:34px; display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 30px rgba(255,140,0,.45)}
+  .play:active{transform:scale(.96)}
+  .vol{display:flex; align-items:center; gap:8px; color:var(--muted); font-size:18px}
+  input[type=range]{width:110px; accent-color:var(--accent)}
+  .next{margin-top:14px; background:rgba(255,255,255,.05); border:1px dashed var(--line);
+    border-radius:14px; padding:10px 12px; font-size:14px; color:var(--muted)}
+  .next b{color:var(--txt)}
+  .demo-note{margin-top:10px; font-size:12.5px; color:var(--muted)}
+
+  /* ===== Seções ===== */
+  section{margin-top:26px}
+  section h2{font-size:19px; margin:0 2px 12px; display:flex; align-items:center; gap:8px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:16px}
+  .card .ico{font-size:26px}
+  .card h3{margin:8px 0 4px; font-size:16px}
+  .card p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.45}
+  .card .big{font-size:30px; font-weight:900; margin:4px 0}
+  .wide{grid-column:1/-1}
+
+  /* Tempo */
+  .weather{display:flex; align-items:center; gap:16px}
+  .weather .temp{font-size:46px; font-weight:900; line-height:1}
+  .weather .desc{color:var(--muted); font-size:14px; line-height:1.55}
+  .weather .desc b{color:var(--txt)}
+
+  /* Programação */
+  .prog{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .prog li{display:flex; gap:12px; align-items:center; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+  .prog .hora{font-weight:900; color:var(--accent); min-width:96px; font-size:14px}
+  .prog .nome{font-weight:700}
+  .prog .det{color:var(--muted); font-size:13px}
+  .prog li.agora{border-color:var(--accent); background:linear-gradient(160deg,#2a2a12,var(--card))}
+  .prog .tag{margin-left:auto; background:var(--accent); color:#1a1200; font-size:11px;
+    font-weight:900; padding:3px 8px; border-radius:999px; letter-spacing:.5px}
+
+  /* Anunciantes */
+  .banner{border-radius:var(--radius); padding:20px 18px; text-align:center;
+    background:linear-gradient(135deg,#3a2a00,#5c3a00); border:1px solid #8a6200}
+  .banner h3{margin:0 0 6px; font-size:20px}
+  .banner p{margin:0 0 14px; color:#ffe1a8; font-size:14px}
+  .btn{display:inline-block; border:none; cursor:pointer; text-decoration:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#1a1200;
+    font-weight:900; font-size:15px; padding:13px 22px; border-radius:999px}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent; color:var(--accent); border:2px solid var(--accent)}
+  .ad-slot{display:flex; align-items:center; justify-content:center; min-height:92px;
+    border:2px dashed var(--line); border-radius:var(--radius); color:var(--muted);
+    font-size:14px; text-align:center; padding:14px; background:rgba(255,255,255,.03)}
+
+  /* Outras rádios */
+  .radios{display:flex; flex-direction:column; gap:8px}
+  .radios.fechada{display:none}
+  .btn-outras{display:flex; align-items:center; gap:10px; width:100%;
+    background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:16px; color:var(--txt); font-family:inherit;
+    font-size:17px; font-weight:800; cursor:pointer; text-align:left}
+  .btn-outras .seta{margin-left:auto; font-size:20px; color:var(--accent);
+    transition:transform .25s}
+  .btn-outras.aberta .seta{transform:rotate(180deg)}
+  .btn-outras .qtd{color:var(--muted); font-size:13px; font-weight:600}
+  .radio-item{display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:13px 14px; color:var(--txt); font-family:inherit; cursor:pointer; font-size:15px}
+  .radio-item .r-nome{font-weight:700}
+  .radio-item .r-cidade{color:var(--muted); font-size:13px}
+  .radio-item .r-ico{margin-left:auto; font-size:18px; color:var(--accent)}
+  .radio-item.tocando{border-color:var(--accent); background:linear-gradient(160deg,#2a2a12,var(--card))}
+  .radio-item.nossa{border-color:#8a6200; background:linear-gradient(160deg,#3a2a00,var(--card))}
+
+  footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px; line-height:1.7}
+  footer b{color:var(--txt)}
+
+  /* Menu inferior */
+  nav{position:fixed; left:0; right:0; bottom:0; z-index:10;
+    background:rgba(11,16,32,.94); backdrop-filter:blur(10px); border-top:1px solid var(--line);
+    display:flex; justify-content:space-around; padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  nav a{text-decoration:none; color:var(--muted); font-size:11.5px; font-weight:700;
+    display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 10px}
+  nav a .n-ico{font-size:20px}
+  nav a:active{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">24</div>
+    <div>
+      <h1>Web Rádio Penaforte 24</h1>
+      <p>A voz da nossa cidade • 24 horas no ar</p>
+    </div>
+    <div class="live">
+      <span class="badge"><span class="dot"></span>AO VIVO</span>
+      <div class="clock">Penaforte-CE<br><b id="relogio">--:--:--</b></div>
+    </div>
+  </header>
+
+  <!-- ===== PLAYER ===== -->
+  <div class="player" id="inicio">
+    <div class="now-label">TOCANDO AGORA</div>
+    <div class="now-title" id="nowTitle">Web Rádio Penaforte 24</div>
+    <div class="now-sub" id="nowSub">Música, hora certa e notícias da cidade</div>
+    <div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="controls">
+      <button class="play" id="btnPlay" aria-label="Ouvir a rádio">▶</button>
+      <div class="vol">🔊 <input type="range" id="volume" min="0" max="100" value="85" aria-label="Volume"></div>
+    </div>
+    <div class="next" id="nextBox">⏰ Próxima <b>hora certa</b> em <b id="countdown">--:--</b></div>
+    <div class="demo-note" id="demoNote"></div>
+    <audio id="audio" preload="none"></audio>
+  </div>
+
+  <!-- ===== TEMPO + HORA CERTA ===== -->
+  <section>
+    <h2>🌤️ Tempo em Penaforte</h2>
+    <div class="card weather">
+      <div>
+        <div class="temp" id="tempAtual">--°</div>
+        <div style="color:var(--muted);font-size:13px" id="tempDesc">carregando…</div>
+      </div>
+      <div class="desc" id="tempDetalhes">Buscando a previsão de hoje…</div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAMAÇÃO ===== -->
+  <section id="programacao">
+    <h2>📻 Programação do dia</h2>
+    <ul class="prog" id="listaProg"></ul>
+    <p style="color:var(--muted);font-size:13px;margin:10px 2px 0">
+      Entre as músicas entram os programetes: hora certa de hora em hora, previsão do tempo,
+      notícias, aniversariantes e as propagandas das lojas de Penaforte.
+    </p>
+  </section>
+
+  <!-- ===== PROGRametes ===== -->
+  <section>
+    <h2>🎙️ Programetes da rádio</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">⏰</div><h3>Hora Certa</h3><p>“Agora em Penaforte são…” de hora em hora, no automático.</p></div>
+      <div class="card"><div class="ico">🌤️</div><h3>Previsão do Tempo</h3><p>Temperatura, chuva e o pôr do sol da nossa cidade, todo dia.</p></div>
+      <div class="card"><div class="ico">📰</div><h3>Notícias</h3><p>Boletins do Brasil e da região, de fontes gratuitas e confiáveis.</p></div>
+      <div class="card"><div class="ico">🎂</div><h3>Aniversariantes</h3><p>Os parabéns do dia pra quem faz aniversário em Penaforte.</p></div>
+      <div class="card"><div class="ico">📢</div><h3>Utilidade Pública</h3><p>Avisos da cidade, achados e perdidos e serviços pra comunidade.</p></div>
+      <div class="card"><div class="ico">⚽</div><h3>Esporte</h3><p>Resultados e o próximo jogo, sem perder nada.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== OUTRAS RÁDIOS ===== -->
+  <section id="outras-radios">
+    <button class="btn-outras" id="btnOutras" aria-expanded="false">
+      📡 Outras rádios <span class="qtd">19 estações</span>
+      <span class="seta">▼</span>
+    </button>
+    <div class="radios fechada" id="listaRadios" style="margin-top:10px"></div>
+    <p style="color:var(--muted);font-size:13px;margin:10px 2px 0">
+      Toque numa estação pra ouvir. A <b>Web Rádio Penaforte 24</b> é a nossa e começa tocando sozinha quando estiver no ar.
+    </p>
+  </section>
+
+  <!-- ===== ANUNCIANTES ===== -->
+  <section id="anunciantes">
+    <h2>🏪 Anunciantes</h2>
+    <div class="banner">
+      <h3>Sua loja na Web Rádio Penaforte 24! 📻</h3>
+      <p>Propaganda entre as músicas, o dia todo, pra cidade inteira ouvir.<br>Produção da ND Produções.</p>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="ad-slot">Espaço do anunciante<br><b>Sua loja aqui</b></div>
+      <div class="ad-slot">Espaço do anunciante<br><b>Sua loja aqui</b></div>
+    </div>
+  </section>
+
+
+  <footer>
+    <b>Web Rádio Penaforte 24</b> — a voz da nossa cidade<br>
+    Uma produção <b>ND Produções</b> • Penaforte-CE<br>
+    Desenvolvido por: Neudinho
+  </footer>
+</div>
+
+<nav>
+  <a href="#inicio"><span class="n-ico">📻</span>Ouvir</a>
+  <a href="#programacao"><span class="n-ico">🗓️</span>Programação</a>
+  <a href="#outras-radios"><span class="n-ico">📡</span>Outras rádios</a>
+  <a href="#anunciantes"><span class="n-ico">🏪</span>Anunciantes</a>
+</nav>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DA RÁDIO — mexer só aqui
+   STREAM_URL: link do streaming (AzuraCast/Oracle). Vazio = modo demonstração.
+   ============================================================ */
+const CONFIG = {
+  nome: "Web Rádio Penaforte 24",
+  slogan: "A voz da nossa cidade",
+  streamUrl: "",            // <-- colar o link da rádio aqui quando o servidor estiver no ar
+  cidade: { nome: "Penaforte", uf: "CE", lat: -7.82, lon: -39.07 }
+};
+
+/* ===== Programação (editar os horários/nomes aqui) ===== */
+const PROGRAMACAO = [
+  { ini: 0,  fim: 5,  nome: "Madrugada Penaforte", det: "Modão e música romântica pra acompanhar a noite" },
+  { ini: 5,  fim: 8,  nome: "Acorda Penaforte",    det: "Forró, notícias e previsão do tempo pra começar o dia" },
+  { ini: 8,  fim: 12, nome: "Manhã da Cidade",     det: "Sucessos, aniversariantes e utilidade pública" },
+  { ini: 12, fim: 14, nome: "Almoço com Música",   det: "Sertanejo e as propagandas das lojas da cidade" },
+  { ini: 14, fim: 18, nome: "Tarde Penaforte",     det: "Forró das antigas, piseiro e sucessos da tarde" },
+  { ini: 18, fim: 21, nome: "Noite da Cidade",     det: "Sucessos do momento e esporte" },
+  { ini: 21, fim: 24, nome: "Boa Noite Penaforte", det: "Românticas e palavra de fé pra fechar o dia" }
+];
+
+/* ===== Relógio de Penaforte (America/Sao_Paulo) ===== */
+function agoraPenaforte(){
+  return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+}
+function dois(n){ return String(n).padStart(2, "0"); }
+function tickRelogio(){
+  const d = agoraPenaforte();
+  document.getElementById("relogio").textContent =
+    dois(d.getHours()) + ":" + dois(d.getMinutes()) + ":" + dois(d.getSeconds());
+  const falta = 3600 - (d.getMinutes() * 60 + d.getSeconds());
+  document.getElementById("countdown").textContent =
+    dois(Math.floor(falta / 60)) + ":" + dois(falta % 60);
+}
+setInterval(tickRelogio, 1000); tickRelogio();
+
+/* ===== Programação: destacar o programa atual ===== */
+function montarProgramacao(){
+  const h = agoraPenaforte().getHours();
+  const ul = document.getElementById("listaProg");
+  ul.innerHTML = PROGRAMACAO.map(p => {
+    const atual = h >= p.ini && h < p.fim;
+    return `<li class="${atual ? "agora" : ""}">
+      <span class="hora">${dois(p.ini)}h – ${dois(p.fim)}h</span>
+      <span><span class="nome">${p.nome}</span><br><span class="det">${p.det}</span></span>
+      ${atual ? '<span class="tag">NO AR</span>' : ""}
+    </li>`;
+  }).join("");
+  const atual = PROGRAMACAO.find(p => h >= p.ini && h < p.fim);
+  if (atual && !tocando && estacaoAtual === -1) {
+    document.getElementById("nowTitle").textContent = atual.nome;
+    document.getElementById("nowSub").textContent = atual.det;
+  }
+}
+
+/* ===== Previsão do tempo (Open-Meteo, grátis e sem chave) ===== */
+const COD_TEMPO = {0:"Céu limpo ☀️",1:"Quase limpo 🌤️",2:"Parcialmente nublado ⛅",3:"Nublado ☁️",
+  45:"Névoa 🌫️",48:"Névoa 🌫️",51:"Garoa 🌦️",53:"Garoa 🌦️",55:"Garoa 🌦️",
+  61:"Chuva fraca 🌧️",63:"Chuva 🌧️",65:"Chuva forte 🌧️",80:"Pancadas de chuva 🌦️",
+  81:"Pancadas de chuva 🌦️",82:"Pancadas fortes 🌧️",95:"Trovoada ⛈️"};
+let tempoAtual = null;
+async function carregarTempo(){
+  try{
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + CONFIG.cidade.lat +
+      "&longitude=" + CONFIG.cidade.lon +
+      "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
+      "&timezone=America%2FSao_Paulo&forecast_days=1";
+    const r = await fetch(url);
+    const j = await r.json();
+    const c = j.current, d = j.daily;
+    tempoAtual = { temp: Math.round(c.temperature_2m), desc: COD_TEMPO[c.weather_code] || "Tempo firme",
+      max: Math.round(d.temperature_2m_max[0]), min: Math.round(d.temperature_2m_min[0]),
+      chuva: d.precipitation_probability_max[0],
+      porDoSol: d.sunset[0].slice(11, 16) };
+    document.getElementById("tempAtual").textContent = tempoAtual.temp + "°";
+    document.getElementById("tempDesc").textContent = tempoAtual.desc;
+    document.getElementById("tempDetalhes").innerHTML =
+      "Máxima de <b>" + tempoAtual.max + "°</b> e mínima de <b>" + tempoAtual.min + "°</b> hoje.<br>" +
+      "Chance de chuva: <b>" + tempoAtual.chuva + "%</b> • Umidade: <b>" + c.relative_humidity_2m + "%</b><br>" +
+      "Vento: <b>" + Math.round(c.wind_speed_10m) + " km/h</b> • Pôr do sol às <b>" + tempoAtual.porDoSol + "</b>";
+  }catch(e){
+    document.getElementById("tempDesc").textContent = "sem conexão agora";
+    document.getElementById("tempDetalhes").textContent = "Não consegui buscar a previsão. Confira sua internet.";
+  }
+}
+carregarTempo();
+setInterval(carregarTempo, 30 * 60 * 1000);
+
+/* ===== Player + Outras rádios =====
+   A nossa rádio (Web Rádio Penaforte 24) é a padrão e começa tocando
+   sozinha quando o streamUrl estiver ligado. As outras rádios
+   são as mesmas estações da NostalTV (streams públicos fixos). */
+const OUTRAS_RADIOS = [
+  ["Rádio Forró das Antigas","Crato/CE","https://hts04.brascast.com:8366/live"],
+  ["Rádio Brega","Brega ao vivo","https://thost-painel.vox.social.br/stream/8090"],
+  ["Sertaneja Pop","Ipatinga/MG","https://srv3.soundstream.com.br/listen/sertanejapop/live"],
+  ["Rádio Católica","Santa Cruz do Capibaribe/PE","https://stm5.painelcast.com:7574/live"],
+  ["Gospel FM 89","Gospel ao vivo","https://stream3.svrdedicado.org/8070/stream"],
+  ["Rádio Canção Nova","Cachoeira Paulista/SP","https://cloud1.cdnseguro.com:20038/live"],
+  ["Rádio Santíssima","Católica ao vivo","https://s18.maxcast.com.br:8703/live"],
+  ["Rádio Gaúcha 93.7 FM","Porto Alegre/RS","https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8"],
+  ["Rádio Bandeirantes 107.3 FM","São Paulo/SP","https://playerservices.streamtheworld.com/api/livestream-redirect/RadioBandeirantesAAC.aac"],
+  ["Super Rádio Tupi 96.5 FM","Rio de Janeiro/RJ","https://8923.brasilstream.com.br/stream"],
+  ["Rádio Itatiaia 610 AM · 95.7 FM","Belo Horizonte/MG","https://8903.brasilstream.com.br/stream"],
+  ["Rádio Jovem Pan News","São Paulo/SP","https://stream.zeno.fm/vlcraijc6yiuv"],
+  ["CBN São Paulo 90.5 FM","São Paulo/SP","https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac"],
+  ["BandNews FM 96.9","São Paulo/SP","https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC.aac"],
+  ["Rádio Grenal 95.9 FM","Porto Alegre/RS","https://grenal.audiostream.com.br:20000/aac"],
+  ["Antena 1 94.7 FM","São Paulo/SP","https://hd-antena1.crossradio.com.br/stream/2;"],
+  ["Rádio Saudade 99.7 FM","Santos/SP","https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac"],
+  ["Salgueiro FM 102.9","Salgueiro/PE","https://stm1.matutos.com.br:9144/stream"],
+  ["Rádio Asa Branca 91.5 FM","Salgueiro/PE","https://player.srvaudio.com.br/player-ssl/10636"]
+];
+const audio = document.getElementById("audio");
+const btnPlay = document.getElementById("btnPlay");
+const eq = document.getElementById("eq");
+let tocando = false;
+let falando = false;
+let estacaoAtual = -1; /* -1 = a nossa rádio; 0.. = OUTRAS_RADIOS */
+let pausouNaMao = false;
+
+function setTocando(v){
+  tocando = v;
+  btnPlay.textContent = v ? "⏸" : "▶";
+  eq.classList.toggle("playing", v);
+  marcarEstacao();
+}
+function marcarEstacao(){
+  document.querySelectorAll(".radio-item").forEach(el => {
+    const i = Number(el.dataset.idx);
+    const ativa = i === estacaoAtual;
+    el.classList.toggle("tocando", ativa && tocando);
+    el.querySelector(".r-ico").textContent = ativa && tocando ? "⏸" : "▶";
+  });
+}
+function montarOutrasRadios(){
+  const box = document.getElementById("listaRadios");
+  let html = `<button class="radio-item nossa" data-idx="-1">
+      <span><span class="r-nome">⭐ ${CONFIG.nome}</span><br>
+      <span class="r-cidade">Penaforte/CE — a nossa rádio</span></span>
+      <span class="r-ico">▶</span></button>`;
+  html += OUTRAS_RADIOS.map((r, i) => `<button class="radio-item" data-idx="${i}">
+      <span><span class="r-nome">${r[0]}</span><br>
+      <span class="r-cidade">${r[1]}</span></span>
+      <span class="r-ico">▶</span></button>`).join("");
+  box.innerHTML = html;
+  box.querySelectorAll(".radio-item").forEach(el => {
+    el.addEventListener("click", () => selecionarEstacao(Number(el.dataset.idx)));
+  });
+}
+function pararTudo(){
+  if (falando) { speechSynthesis.cancel(); falando = false; }
+  audio.pause(); audio.removeAttribute("src"); audio.load();
+  setTocando(false);
+}
+function tocarStream(url, titulo, sub){
+  pararTudo();
+  document.getElementById("nowTitle").textContent = titulo;
+  document.getElementById("nowSub").textContent = "Sintonizando…";
+  /* Link limpo, sem nada grudado no fim: alguns servidores de
+     rádio recusam o endereço com "?t=..." e não tocam. */
+  audio.src = url;
+  audio.load();
+  audio.play().then(() => {
+    document.getElementById("nowSub").textContent = sub;
+    setTocando(true);
+  }).catch(() => {
+    document.getElementById("nowSub").textContent = "Não consegui sintonizar agora. Confira a internet ou tente outra estação.";
+    setTocando(false);
+  });
+}
+function tocarNossaRadio(){
+  estacaoAtual = -1;
+  if (CONFIG.streamUrl) {
+    tocarStream(CONFIG.streamUrl, CONFIG.nome, CONFIG.slogan + " • Penaforte-CE");
+  } else {
+    /* Demonstração: locução automática com a voz do aparelho
+       (hora certa + tempo de verdade), até o servidor entrar no ar */
+    pararTudo();
+    montarProgramacao();
+    const d = agoraPenaforte();
+    const horaTxt = d.getHours() === 0 ? "meia-noite" :
+                    d.getHours() === 12 ? "meio-dia" :
+                    d.getHours() + (d.getHours() === 1 ? " hora" : " horas");
+    let txt = CONFIG.nome + ", " + CONFIG.slogan + "! Agora em " + CONFIG.cidade.nome +
+      " são " + horaTxt + " e " + d.getMinutes() + " minutos. ";
+    if (tempoAtual) {
+      txt += "Previsão do tempo: " + tempoAtual.desc.replace(/[^\p{L}\s]/gu, "").trim().toLowerCase() +
+        ", faz " + tempoAtual.temp + " graus, máxima de " + tempoAtual.max +
+        " e mínima de " + tempoAtual.min + ", chance de chuva de " + tempoAtual.chuva +
+        " por cento. O sol se põe às " + tempoAtual.porDoSol.replace(":", " e ") + ". ";
+    }
+    txt += "E você, comerciante de " + CONFIG.cidade.nome +
+      ": quer sua loja anunciada aqui, entre uma música e outra? Fale com a ND Produções!";
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "pt-BR"; u.rate = 1.02;
+    const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("pt"));
+    if (voz) u.voice = voz;
+    u.onend = u.onerror = () => { falando = false; setTocando(false); };
+    falando = true; setTocando(true);
+    speechSynthesis.speak(u);
+  }
+}
+function selecionarEstacao(i){
+  pausouNaMao = false;
+  if (i === estacaoAtual && tocando) { pausouNaMao = true; pararTudo(); return; }
+  if (i === -1) { tocarNossaRadio(); return; }
+  estacaoAtual = i;
+  const r = OUTRAS_RADIOS[i];
+  tocarStream(r[2], r[0], r[1]);
+}
+btnPlay.addEventListener("click", () => {
+  if (tocando) { pausouNaMao = true; pararTudo(); return; }
+  pausouNaMao = false;
+  if (estacaoAtual === -1) tocarNossaRadio();
+  else { const r = OUTRAS_RADIOS[estacaoAtual]; tocarStream(r[2], r[0], r[1]); }
+});
+audio.addEventListener("error", () => { if (tocando && !falando) setTocando(false); });
+document.getElementById("volume").addEventListener("input", e => {
+  audio.volume = e.target.value / 100;
+});
+audio.volume = 0.85;
+montarOutrasRadios();
+const btnOutras = document.getElementById("btnOutras");
+const listaRadios = document.getElementById("listaRadios");
+function alternarOutras(abrir){
+  const vaiAbrir = abrir !== undefined ? abrir : listaRadios.classList.contains("fechada");
+  listaRadios.classList.toggle("fechada", !vaiAbrir);
+  btnOutras.classList.toggle("aberta", vaiAbrir);
+  btnOutras.setAttribute("aria-expanded", vaiAbrir ? "true" : "false");
+}
+btnOutras.addEventListener("click", () => alternarOutras());
+document.querySelector('nav a[href="#outras-radios"]').addEventListener("click", () => alternarOutras(true));
+
+/* A nossa rádio começa tocando sozinha quando estiver no ar.
+   Se o celular bloquear o som automático, ela entra no primeiro
+   toque em qualquer lugar da tela. */
+if (CONFIG.streamUrl) {
+  tocarNossaRadio();
+  document.addEventListener("pointerdown", function primeiroToque(){
+    document.removeEventListener("pointerdown", primeiroToque);
+    if (!tocando && !pausouNaMao && estacaoAtual === -1) tocarNossaRadio();
+  });
+} else {
+  document.getElementById("demoNote").textContent =
+    "Modo demonstração: a Web Rádio Penaforte 24 entra no ar quando o servidor estiver pronto — e aí começa tocando sozinha. As outras rádios abaixo já tocam de verdade.";
+}
+
+/* ===== Rodízio automático dos espaços de propaganda ===== */
+const MENSAGENS_ANUNCIO = [
+  "Espaço do anunciante<br><b>Sua loja aqui</b>",
+  "Propaganda entre as músicas<br><b>o dia todo, no automático</b>",
+  "ND Produções<br><b>vídeo e propaganda pra sua loja</b>",
+  "Web Rádio Penaforte 24<br><b>a voz da nossa cidade</b>"
+];
+let anuncioIdx = 0;
+function rodarAnuncios(){
+  const slots = document.querySelectorAll(".ad-slot");
+  slots.forEach((el, i) => {
+    el.innerHTML = MENSAGENS_ANUNCIO[(anuncioIdx + i) % MENSAGENS_ANUNCIO.length];
+  });
+  anuncioIdx = (anuncioIdx + 1) % MENSAGENS_ANUNCIO.length;
+}
+rodarAnuncios();
+setInterval(rodarAnuncios, 6000);
+
+montarProgramacao();
+setInterval(montarProgramacao, 60 * 1000);
+</script>
+</body>
+</html>
