@@ -286,6 +286,17 @@
     </div>
   </div>
 
+
+  <!-- ===== HORA DO FORRO (18h, playlist Sua Musica) ===== -->
+  <section id="horadoforro">
+    <h2>🪗 Hora do Forró</h2>
+    <div class="banner">
+      <h3>Todo dia, das 18h às 20h 🎶</h3>
+      <p>Os forrós mais tocados do momento, direto da nossa playlist — sem propaganda de outra rádio.</p>
+      <button id="btnHoraForro" style="margin-top:12px;background:#ffd400;color:#071633;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer">▶ Ouvir a Hora do Forró</button>
+    </div>
+  </section>
+
   <!-- ===== PROGRAMAÇÃO ===== -->
   <section id="programacao">
     <h2>📻 Programação do dia</h2>
@@ -363,7 +374,7 @@ const PROGRAMACAO = [
   { ini: 12, fim: 14, nome: "MPB",                     det: "Música popular brasileira" },
   { ini: 14, fim: 16, nome: "Pagode e Samba",          det: "Pagode e samba pra animar a tarde" },
   { ini: 16, fim: 18, nome: "Brega e Seresta",         det: "Brega e seresta" },
-  { ini: 18, fim: 20, nome: "Forró Eletrônico",        det: "Forró eletrônico e atual" },
+  { ini: 18, fim: 20, nome: "Hora do Forró",          det: "Os forrós mais tocados, do Sua Música" },
   { ini: 20, fim: 22, nome: "Anos 80 e 90",            det: "Sucessos dos anos 80 e 90" },
   { ini: 22, fim: 24, nome: "Músicas Românticas",      det: "Românticas pra fechar a noite" }
 ];
@@ -701,7 +712,7 @@ const GRADE_AUTOMATICA = [
     estacoes: [19, 19] },                 /* Pagode e Samba 24h */
   { ini: 16, fim: 18, nome: "Brega e Seresta", estilo: "Brega e seresta",
     estacoes: [1, 1] },                   /* Brega 24h nas duas horas */
-  { ini: 18, fim: 20, nome: "Forró Eletrônico", estilo: "Forró eletrônico e atual",
+  { ini: 18, fim: 20, nome: "Hora do Forró", estilo: "Os forrós mais tocados",
     estacoes: [20, 17] },                 /* Piseiro/Forró 24h, Salgueiro */
   { ini: 20, fim: 22, nome: "Anos 80 e 90", estilo: "Sucessos dos anos 80 e 90",
     estacoes: [22, 16] },                 /* Anos 80/90 24h, Saudade */
@@ -1006,6 +1017,9 @@ document.getElementById("btnTopCds").addEventListener("click", () => {
   const ov = document.getElementById("topCdsOverlay");
   document.getElementById("topCdsFrame").src = TOP_CDS_URL;
   ov.style.display = "flex";
+});
+document.getElementById("btnHoraForro").addEventListener("click", () => {
+  document.getElementById("btnTopCds").click();
 });
 document.getElementById("btnFecharTopCds").addEventListener("click", () => {
   document.getElementById("topCdsFrame").src = "about:blank";
