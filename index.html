@@ -424,7 +424,7 @@ setInterval(carregarTempo, 30 * 60 * 1000);
    são as mesmas estações da NostalTV (streams públicos fixos). */
 const OUTRAS_RADIOS = [
   ["Rádio Forró das Antigas","Crato/CE","https://hts04.brascast.com:8366/live"],
-  ["Rádio Brega","Brega ao vivo","https://thost-painel.vox.social.br/stream/8090"],
+  ["Rádio Brega","Brega 24 horas","https://stm5.painelcast.com:7588/live"],
   ["Sertaneja Pop","Ipatinga/MG","https://srv3.soundstream.com.br/listen/sertanejapop/live"],
   ["Rádio Católica","Santa Cruz do Capibaribe/PE","https://stm5.painelcast.com:7574/live"],
   ["Gospel FM 89","Gospel ao vivo","https://stream3.svrdedicado.org/8070/stream"],
@@ -441,7 +441,7 @@ const OUTRAS_RADIOS = [
   ["Antena 1 94.7 FM","São Paulo/SP","https://hd-antena1.crossradio.com.br/stream/2;"],
   ["Rádio Saudade 99.7 FM","Santos/SP","https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac"],
   ["Salgueiro FM 102.9","Salgueiro/PE","https://stm1.matutos.com.br:9144/stream"],
-  ["Rádio Asa Branca 91.5 FM","Salgueiro/PE","https://player.srvaudio.com.br/player-ssl/10636"],
+  ["Rádio Asa Branca 91.5 FM","Salgueiro/PE","https://stm1.matutos.com.br:10636/stream"],
   ["Pagode e Samba 24h","Música 24 horas","https://stm15.xcast.com.br:12534/;"],
   ["Piseiro e Forró Atual 24h","Música 24 horas","https://stm30.xcast.com.br:10668/stream"],
   ["MPB 24h","Música 24 horas","https://playerservices.streamtheworld.com/api/livestream-redirect/ALPHAMPBAAC.aac"],
@@ -457,7 +457,7 @@ const audioLeSom = new Audio();
 audioLeSom.crossOrigin = "anonymous";
 audioLeSom.preload = "none";
 let audio = audioPadrao;
-const SEM_LEITURA_SOM = [1, 5, 18]; /* Brega, Cancao Nova, Asa Branca */
+const SEM_LEITURA_SOM = []; /* todas as fontes permitem ler o som */
 let ctxSom = null, analisadorSom = null;
 function ligarLeituraSom(){
   try {
