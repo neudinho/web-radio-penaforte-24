@@ -258,7 +258,7 @@
       <div class="tempo-chips">
         <div class="chip"><div class="c-ico">🔺</div><div class="c-val" id="tempMax">--°</div><div class="c-rot">Máxima hoje</div></div>
         <div class="chip"><div class="c-ico">🔻</div><div class="c-val" id="tempMin">--°</div><div class="c-rot">Mínima hoje</div></div>
-        <div class="chip"><div class="c-ico">🌧️</div><div class="c-val" id="tempChuva">--%</div><div class="c-rot">Chance de chuva</div></div>
+        <div class="chip"><div class="c-ico">🌧️</div><div class="c-val" id="tempChuva">--%</div><div class="c-rot">Chuva hoje</div></div>
         <div class="chip"><div class="c-ico">💧</div><div class="c-val" id="tempUmidade">--%</div><div class="c-rot">Umidade do ar</div></div>
         <div class="chip"><div class="c-ico">🌬️</div><div class="c-val" id="tempVento">-- km/h</div><div class="c-rot">Vento</div></div>
         <div class="chip"><div class="c-ico">🌇</div><div class="c-val" id="tempPorDoSol">--:--</div><div class="c-rot">Pôr do sol</div></div>
@@ -420,13 +420,13 @@ async function carregarTempo(){
   try{
     const url = "https://api.open-meteo.com/v1/forecast?latitude=" + CONFIG.cidade.lat +
       "&longitude=" + CONFIG.cidade.lon +
-      "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
+      "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation" +
       "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
       "&timezone=America%2FSao_Paulo&forecast_days=1";
     const r = await fetch(url);
     const j = await r.json();
     const c = j.current, d = j.daily;
-    tempoAtual = { temp: Math.round(c.temperature_2m), desc: COD_TEMPO[c.weather_code] || "Tempo firme",
+    tempoAtual = { temp: Math.round(c.temperature_2m), desc: (c.precipitation > 0 ? "Chovendo agora 🌧️" : (COD_TEMPO[c.weather_code] || "Tempo firme")),
       max: Math.round(d.temperature_2m_max[0]), min: Math.round(d.temperature_2m_min[0]),
       chuva: d.precipitation_probability_max[0],
       porDoSol: d.sunset[0].slice(11, 16) };
@@ -434,7 +434,7 @@ async function carregarTempo(){
     document.getElementById("tempDesc").textContent = tempoAtual.desc;
     const cod = c.weather_code;
     document.getElementById("tempIcone").textContent =
-      cod === 0 ? "☀️" : cod <= 2 ? "🌤️" : cod === 3 ? "☁️" :
+      c.precipitation > 0 ? "🌧️" : cod === 0 ? "☀️" : cod <= 2 ? "🌤️" : cod === 3 ? "☁️" :
       (cod === 45 || cod === 48) ? "🌫️" : cod >= 95 ? "⛈️" : "🌧️";
     document.getElementById("tempMax").textContent = tempoAtual.max + "°";
     document.getElementById("tempMin").textContent = tempoAtual.min + "°";
