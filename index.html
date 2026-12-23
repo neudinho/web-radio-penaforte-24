@@ -235,9 +235,7 @@
     <div class="now-sub" id="nowSub">Música, hora certa e notícias da cidade</div>
     <div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="controls">
-      <button class="btn-troca" id="btnAnterior" aria-label="Rádio anterior">⏮</button>
       <button class="play" id="btnPlay" aria-label="Ouvir a rádio">▶</button>
-      <button class="btn-troca" id="btnProxima" aria-label="Próxima rádio">⏭</button>
     </div>
     <div class="vol">🔊 <input type="range" id="volume" min="0" max="100" value="85" aria-label="Volume"></div>
     <div class="demo-note" id="demoNote"></div>
@@ -264,7 +262,6 @@
         <div class="chip"><div class="c-ico">🌬️</div><div class="c-val" id="tempVento">-- km/h</div><div class="c-rot">Vento</div></div>
         <div class="chip"><div class="c-ico">🌇</div><div class="c-val" id="tempPorDoSol">--:--</div><div class="c-rot">Pôr do sol</div></div>
       </div>
-      <div class="tempo-fonte">Atualizando sozinho a cada 30 minutos • Open-Meteo</div>
     </div>
   </section>
 
@@ -287,11 +284,9 @@
         A rádio muda sozinha conforme o horário de Penaforte, usando as estações já cadastradas.
         Na <b style="color:var(--txt)">hora cheia</b> entra a vinheta da <b style="color:var(--txt)">hora certa</b>.
         A <b style="color:var(--txt)">previsão do tempo</b> de Penaforte-CE fica na tela, <b style="color:var(--txt)">24 horas</b>.
-        Se preferir, escolha uma rádio em <b style="color:var(--txt)">Outras rádios</b> e ouça fora da grade.
       </p>
       <div class="modo-botoes">
         <button class="btn" id="btnAutomatico">▶ Ouvir programação automática</button>
-        <button class="btn ghost" id="btnManual">📡 Escolher uma rádio</button>
       </div>
       <p class="modo-status" id="modoStatus">Modo automático pronto pra começar.</p>
     </div>
@@ -311,17 +306,6 @@
     </div>
   </section>
 
-  <!-- ===== OUTRAS RÁDIOS ===== -->
-  <section id="outras-radios">
-    <button class="btn-outras" id="btnOutras" aria-expanded="false">
-      📡 Outras rádios <span class="qtd">24 estações</span>
-      <span class="seta">▼</span>
-    </button>
-    <div class="radios fechada" id="listaRadios" style="margin-top:10px"></div>
-    <p style="color:var(--muted);font-size:13px;margin:10px 2px 0">
-      Toque numa estação pra ouvir. A <b>Web Rádio Penaforte 24</b> é a nossa e começa tocando sozinha quando estiver no ar.
-    </p>
-  </section>
 
   <!-- ===== ANUNCIANTES ===== -->
   <section id="anunciantes">
@@ -347,7 +331,6 @@
 <nav>
   <a href="#inicio"><span class="n-ico">📻</span>Ouvir</a>
   <a href="#programacao"><span class="n-ico">🗓️</span>Programação</a>
-  <a href="#outras-radios"><span class="n-ico">📡</span>Outras rádios</a>
   <a href="#anunciantes"><span class="n-ico">🏪</span>Anunciantes</a>
 </nav>
 
@@ -595,14 +578,6 @@ function selecionarEstacao(i){
 }
 
 /* Botões ⏮ ⏭: trocam de rádio na mão (saem da grade automática) */
-function trocarRadio(passo){
-  const total = OUTRAS_RADIOS.length;
-  let i = estacaoAtual < 0 ? (passo > 0 ? 0 : total - 1)
-                           : (estacaoAtual + passo + total) % total;
-  selecionarEstacao(i);
-}
-document.getElementById("btnAnterior").addEventListener("click", () => trocarRadio(-1));
-document.getElementById("btnProxima").addEventListener("click", () => trocarRadio(1));
 btnPlay.addEventListener("click", () => {
   if (tocando) { pausouNaMao = true; pararTudo(); return; }
   pausouNaMao = false;
@@ -615,17 +590,6 @@ document.getElementById("volume").addEventListener("input", e => {
   audio.volume = e.target.value / 100;
 });
 audio.volume = 0.85;
-montarOutrasRadios();
-const btnOutras = document.getElementById("btnOutras");
-const listaRadios = document.getElementById("listaRadios");
-function alternarOutras(abrir){
-  const vaiAbrir = abrir !== undefined ? abrir : listaRadios.classList.contains("fechada");
-  listaRadios.classList.toggle("fechada", !vaiAbrir);
-  btnOutras.classList.toggle("aberta", vaiAbrir);
-  btnOutras.setAttribute("aria-expanded", vaiAbrir ? "true" : "false");
-}
-btnOutras.addEventListener("click", () => alternarOutras());
-document.querySelector('nav a[href="#outras-radios"]').addEventListener("click", () => alternarOutras(true));
 
 /* A nossa rádio começa tocando sozinha quando estiver no ar.
    Se o celular bloquear o som automático, ela entra no primeiro
@@ -915,12 +879,6 @@ function vigiarGrade(){
   if (idx !== estacaoAtual && d.getMinutes() !== 0) tocarGradeAutomatica();
 }
 document.getElementById("btnAutomatico").addEventListener("click", tocarGradeAutomatica);
-document.getElementById("btnManual").addEventListener("click", () => {
-  modoAutomatico = false;
-  montarGrade();
-  alternarOutras(true);
-  document.getElementById("outras-radios").scrollIntoView({ behavior: "smooth" });
-});
 montarGrade();
 setInterval(vigiarGrade, 20 * 1000);
 
