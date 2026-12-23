@@ -277,21 +277,6 @@
 
 
   <!-- ===== PROGRAMAÇÃO AUTOMÁTICA 24H ===== -->
-  <section id="grade-automatica">
-    <h2>🤖 Programação Automática 24 horas</h2>
-    <div class="card">
-      <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.55">
-        A rádio muda sozinha conforme o horário de Penaforte, usando as estações já cadastradas.
-        Na <b style="color:var(--txt)">hora cheia</b> entra a vinheta da <b style="color:var(--txt)">hora certa</b>.
-        A <b style="color:var(--txt)">previsão do tempo</b> de Penaforte-CE fica na tela, <b style="color:var(--txt)">24 horas</b>.
-      </p>
-      <div class="modo-botoes">
-        <button class="btn" id="btnAutomatico">▶ Ouvir programação automática</button>
-      </div>
-      <p class="modo-status" id="modoStatus">Modo automático pronto pra começar.</p>
-    </div>
-    <ul class="prog" id="listaGrade" style="margin-top:12px"></ul>
-  </section>
 
   <!-- ===== PROGRametes ===== -->
   <section>
@@ -662,23 +647,7 @@ function estacaoDaGrade(d){
   const bloco = blocoDaGrade(d);
   return bloco.estacoes[(d.getHours() - bloco.ini) % bloco.estacoes.length];
 }
-function montarGrade(){
-  const d = agoraPenaforte();
-  const atual = blocoDaGrade(d);
-  document.getElementById("listaGrade").innerHTML = GRADE_AUTOMATICA.map(b => {
-    const noAr = b === atual;
-    return `<li class="${noAr ? "agora" : ""}">
-      <span class="hora">${dois(b.ini)}h – ${dois(b.fim)}h</span>
-      <span><span class="nome">${b.nome}</span><br><span class="det">${b.estilo}</span></span>
-      ${noAr ? '<span class="tag">NO AR</span>' : ""}
-    </li>`;
-  }).join("");
-  const idx = estacaoDaGrade(d);
-  document.getElementById("modoStatus").innerHTML = modoAutomatico
-    ? "Modo <b>automático</b> ligado: agora é <b>" + atual.nome + "</b> (" + atual.estilo +
-      "). A programação troca sozinha na virada da hora."
-    : "Modo <b>manual</b>: você escolheu a rádio. Toque em <b>Ouvir programação automática</b> pra voltar pra grade.";
-}
+function montarGrade(){ /* secao removida a pedido do Neudinho; fica so a Programacao do dia */ }
 function tocarGradeAutomatica(){
   modoAutomatico = true;
   pausouNaMao = false;
@@ -878,7 +847,6 @@ function vigiarGrade(){
   const idx = estacaoDaGrade(d);
   if (idx !== estacaoAtual && d.getMinutes() !== 0) tocarGradeAutomatica();
 }
-document.getElementById("btnAutomatico").addEventListener("click", tocarGradeAutomatica);
 montarGrade();
 setInterval(vigiarGrade, 20 * 1000);
 
