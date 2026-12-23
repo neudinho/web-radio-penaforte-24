@@ -278,7 +278,7 @@
   </section>
   <div id="topCdsOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:#071633;flex-direction:column">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff">
-      <b>🔥 Top CDs da semana</b>
+      <b id="topCdsTitulo">🔥 Top CDs da semana</b>
       <button id="btnFecharTopCds" style="background:#ffd400;color:#071633;border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer">✕ Voltar pra rádio</button>
     </div>
     <div style="flex:1;overflow:hidden;position:relative;background:#fff">
@@ -1011,6 +1011,7 @@ setInterval(montarProgramacao, 60 * 1000);
 const TOP_CDS_URL = "https://suamusica.com.br/playlist/neudinhosantosN/top-cds-da-semana-web-radio-penaforte-24";
 let topCdsEstavaTocando = false;
 document.getElementById("btnTopCds").addEventListener("click", () => {
+  document.getElementById("topCdsTitulo").textContent = "🔥 Top CDs da semana";
   topCdsEstavaTocando = tocando;
   pausouNaMao = true;
   pararTudo();
@@ -1018,8 +1019,14 @@ document.getElementById("btnTopCds").addEventListener("click", () => {
   document.getElementById("topCdsFrame").src = TOP_CDS_URL;
   ov.style.display = "flex";
 });
+const HORA_FORRO_URL = "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-forro-web-radio-penaforte-24";
 document.getElementById("btnHoraForro").addEventListener("click", () => {
-  document.getElementById("btnTopCds").click();
+  topCdsEstavaTocando = tocando;
+  pausouNaMao = true;
+  pararTudo();
+  document.getElementById("topCdsTitulo").textContent = "🪗 Hora do Forró";
+  document.getElementById("topCdsFrame").src = HORA_FORRO_URL;
+  document.getElementById("topCdsOverlay").style.display = "flex";
 });
 document.getElementById("btnFecharTopCds").addEventListener("click", () => {
   document.getElementById("topCdsFrame").src = "about:blank";
