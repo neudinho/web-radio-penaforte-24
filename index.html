@@ -940,5 +940,41 @@ montarProgramacao();
 setInterval(montarProgramacao, 60 * 1000);
 </script>
 <button id="avisoSom">🔊 Toque para ativar o som</button>
+<div id="faixaAtualizacao" style="display:none;position:fixed;left:12px;right:12px;bottom:84px;z-index:30;background:#0b3d91;color:#fff;border:2px solid #ffd60a;border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45)">
+  <b>Atualização disponível</b> <span id="versaoNova"></span><br>
+  <span style="font-size:13px;opacity:.9">Nova versão do aplicativo, com melhorias.</span>
+  <button id="btnAtualizarAgora" style="display:block;width:100%;margin-top:10px;background:#ffd60a;color:#111;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:800">Atualizar agora</button>
+</div>
+<script>
+/* Faixa de atualizacao do APK: a pagina confere a versao publicada
+   e avisa quem esta numa versao antiga do aplicativo. */
+(function(){
+  var m = navigator.userAgent.match(/WebRadioPenaforte24\/(\d+)\.(\d+)/);
+  var minha = m ? (Number(m[1]) * 100 + Number(m[2])) : null;
+  if (minha === null && /; wv\)/.test(navigator.userAgent)) minha = 100; /* APK antigo, sem marcador */
+  if (minha === null) return; /* navegador comum: sem faixa */
+  fetch("apk-version.json?t=" + Date.now()).then(r => r.json()).then(info => {
+    var nova = Number(String(info.versionName).split(".")[0]) * 100 + Number(String(info.versionName).split(".")[1] || 0);
+    if (minha !== null && minha >= nova) return;
+    document.getElementById("versaoNova").textContent = "(versão " + info.versionName + ")";
+    document.getElementById("faixaAtualizacao").style.display = "block";
+    document.getElementById("btnAtualizarAgora").addEventListener("click", function(){
+      this.textContent = "Baixando atualização…";
+      Promise.all(info.partes.map(parte => fetch(parte + "?t=" + Date.now()).then(r => r.text())))
+        .then(partes => {
+          var bin = atob(partes.join("").replace(/\s/g, ""));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var blob = new Blob([bytes], { type: "application/vnd.android.package-archive" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "WebRadioPenaforte24.apk";
+          document.body.appendChild(a); a.click(); a.remove();
+          this.textContent = "Atualizar agora";
+        }).catch(() => { this.textContent = "Não consegui baixar. Toque pra tentar de novo"; });
+    });
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
