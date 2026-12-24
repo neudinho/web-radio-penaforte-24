@@ -365,7 +365,8 @@ async function abrir(chave){
     if(chave==="esporte"){tt.textContent="⚽ Tabela do Brasileirão";
       const d=await fetch("tabela.json?v="+Date.now()).then(r=>r.json());
       const esp=await fetch("esporte.json?v="+Date.now()).then(r=>r.json()).catch(()=>null);
-      ct.innerHTML=caixa(`<p style="text-align:center;opacity:.85">${d.campeonato} ${d.temporada}</p>`+
+      const nf=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://ge.globo.com/rss/ge/futebol/")).then(r=>r.json()).catch(()=>null);
+      ct.innerHTML=(nf&&nf.items?`<h3 style="margin:4px 0 8px">📰 Notícias de futebol</h3>`+nf.items.slice(0,6).map(n=>caixa(`<b>${n.title}</b>`)).join("<div style='height:8px'></div>")+`<h3 style="margin:16px 0 8px">⚽ Tabela</h3>`:"")+caixa(`<p style="text-align:center;opacity:.85">${d.campeonato} ${d.temporada}</p>`+
         d.classificacao.map(x=>{const cor=x.posicao<=4?"#2ecc71":x.posicao>=17?"#e74c3c":"transparent";
         return `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-left:4px solid ${cor}"><b style="width:26px;text-align:center">${x.posicao}</b><img src="${x.escudo}" style="width:24px;height:24px;object-fit:contain" loading="lazy"><span style="flex:1">${x.time}</span><span style="opacity:.75;font-size:.85em">${x.jogos}J</span><b>${x.pontos} pts</b></div>`;}).join("")+
         `<p style="text-align:center;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`)+
