@@ -293,7 +293,7 @@
     <div class="banner">
       <h3>Todo dia, das 18h às 20h 🎶</h3>
       <p>Os forrós mais tocados do momento, direto da nossa playlist — sem propaganda de outra rádio.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left"><button class="pasta-cantor" data-nome="Fernandinha" data-url="https://suamusica.com.br/fernandinha/forro-so-presta-assim-iii-parte-2" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,212,0,.55);border-radius:14px;padding:14px 12px;font-size:15px;font-weight:700;cursor:pointer">📁 Fernandinha</button><button class="pasta-cantor" data-nome="Avine Vinny" data-url="https://suamusica.com.br/avinevinny/tudo-av-com-o-verao-avine-vinny" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,212,0,.55);border-radius:14px;padding:14px 12px;font-size:15px;font-weight:700;cursor:pointer">📁 Avine Vinny</button><button class="pasta-cantor" data-nome="Romim Mahta" data-url="https://suamusica.com.br/romimmahta/forro-estourado-e-amp-romim-mahta-modo-paredao" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,212,0,.55);border-radius:14px;padding:14px 12px;font-size:15px;font-weight:700;cursor:pointer">📁 Romim Mahta</button><button class="pasta-cantor" data-nome="Raí Saia Rodada" data-url="https://suamusica.com.br/raisaiarodada/rai-saia-rodada-verao-raizeiro" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,212,0,.55);border-radius:14px;padding:14px 12px;font-size:15px;font-weight:700;cursor:pointer">📁 Raí Saia Rodada</button><button class="pasta-cantor" data-nome="Rey Vaqueiro" data-url="https://suamusica.com.br/reyvaqueiro/rey-vaqueiro-rey-no-v8rao" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,212,0,.55);border-radius:14px;padding:14px 12px;font-size:15px;font-weight:700;cursor:pointer">📁 Rey Vaqueiro</button><button class="pasta-cantor" data-nome="Wesley Safadão" data-url="https://suamusica.com.br/wesleysafadao/wesley-safadao-viva-ws-no-modo-prime" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,212,0,.55);border-radius:14px;padding:14px 12px;font-size:15px;font-weight:700;cursor:pointer">📁 Wesley Safadão</button></div><p style="margin-top:10px">Toque num cantor pra abrir a pasta dele.</p>
+      <button id="btnHoraForro" style="margin-top:12px;background:#ffd400;color:#071633;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer">▶ Ouvir a Hora do Forró</button>
     </div>
   </section>
 
@@ -1019,6 +1019,14 @@ document.querySelectorAll(".pasta-cantor").forEach(btn => {
     document.getElementById("topCdsFrame").src = btn.dataset.url;
     document.getElementById("topCdsOverlay").style.display = "flex";
   });
+});
+document.getElementById("btnHoraForro").addEventListener("click", () => {
+  topCdsEstavaTocando = tocando;
+  pausouNaMao = true;
+  pararTudo();
+  document.getElementById("topCdsTitulo").textContent = "🪗 Hora do Forró";
+  document.getElementById("topCdsFrame").src = "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-forro-web-radio-penaforte-24";
+  document.getElementById("topCdsOverlay").style.display = "flex";
 });
 document.getElementById("btnFecharTopCds").addEventListener("click", () => {
   document.getElementById("topCdsFrame").src = "about:blank";
