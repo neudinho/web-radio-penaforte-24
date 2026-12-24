@@ -355,7 +355,7 @@ const CONFIG = {
 
 /* ===== Programação (editar os horários/nomes aqui) ===== */
 const PROGRAMACAO = [
-  { ini: 0,  fim: 2,  nome: "Flashback Internacional", det: "Clássicos internacionais" },
+  { ini: 0,  fim: 2,  nome: "Hora do Arrocha",        det: "Só os tops do arrocha, do Sua Música" },
   { ini: 2,  fim: 4,  nome: "Românticas Antigas",      det: "Românticas de ontem" },
   { ini: 4,  fim: 6,  nome: "Música Religiosa",        det: "Gospel e fé" },
   { ini: 6,  fim: 8,  nome: "Forró das Antigas",       det: "Forró pé de serra e clássicos" },
@@ -366,7 +366,7 @@ const PROGRAMACAO = [
   { ini: 16, fim: 18, nome: "Brega e Seresta",         det: "Brega e seresta" },
   { ini: 18, fim: 20, nome: "Hora do Forró",          det: "Os forrós mais tocados, do Sua Música" },
   { ini: 20, fim: 22, nome: "Anos 80 e 90",            det: "Sucessos dos anos 80 e 90" },
-  { ini: 22, fim: 24, nome: "Hora do Arrocha",        det: "Só os tops do arrocha, do Sua Música" }
+  { ini: 22, fim: 24, nome: "Flashback Internacional", det: "Clássicos internacionais" }
 ];
 
 /* ===== Relógio de Penaforte (America/Sao_Paulo) ===== */
@@ -684,8 +684,8 @@ if (CONFIG.streamUrl) {
    Dentro de cada bloco, a estação troca de hora em hora.
    ============================================================ */
 const GRADE_AUTOMATICA = [
-  { ini: 0,  fim: 2,  nome: "Flashback Internacional", estilo: "Clássicos internacionais",
-    estacoes: [23, 15] },                 /* Flashback 24h, Antena 1 */
+  { ini: 0,  fim: 2,  nome: "Hora do Arrocha", estilo: "Só os tops do arrocha",
+    estacoes: [16, 15] },                 /* Saudade, Antena 1 (fundo) */
   { ini: 2,  fim: 4,  nome: "Românticas Antigas", estilo: "Românticas de ontem",
     estacoes: [16, 1] },                  /* Saudade, Brega */
   { ini: 4,  fim: 6,  nome: "Música Religiosa", estilo: "Gospel e fé",
@@ -706,8 +706,8 @@ const GRADE_AUTOMATICA = [
     estacoes: [20, 17] },                 /* Piseiro/Forró 24h, Salgueiro */
   { ini: 20, fim: 22, nome: "Anos 80 e 90", estilo: "Sucessos dos anos 80 e 90",
     estacoes: [22, 16] },                 /* Anos 80/90 24h, Saudade */
-  { ini: 22, fim: 24, nome: "Hora do Arrocha", estilo: "Só os tops do arrocha",
-    estacoes: [16, 15] }                  /* Saudade, Antena 1 */
+  { ini: 22, fim: 24, nome: "Flashback Internacional", estilo: "Clássicos internacionais",
+    estacoes: [23, 15] }                  /* Saudade, Antena 1 */
 ];
 /* Estações de notícias que também fazem parte da grade em rodízio
    de meia em meia hora no bloco Jornal da Noite: Tupi (9),
