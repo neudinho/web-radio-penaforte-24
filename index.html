@@ -355,18 +355,17 @@ const CONFIG = {
 
 /* ===== Programação (editar os horários/nomes aqui) ===== */
 const PROGRAMACAO = [
-  { ini: 0,  fim: 2,  nome: "Hora do Forró",          det: "Os forrós mais tocados, do Sua Música" },
-  { ini: 2,  fim: 4,  nome: "Românticas Antigas",      det: "Românticas de ontem" },
-  { ini: 4,  fim: 6,  nome: "Música Religiosa",        det: "Gospel e fé" },
-  { ini: 6,  fim: 8,  nome: "Forró das Antigas",       det: "Forró pé de serra e clássicos" },
-  { ini: 8,  fim: 10, nome: "Sertanejo",               det: "Sertanejo e modão" },
-  { ini: 10, fim: 12, nome: "Piseiro e Forró Atual",   det: "Piseiro e forró do momento" },
-  { ini: 12, fim: 14, nome: "MPB",                     det: "Música popular brasileira" },
-  { ini: 14, fim: 16, nome: "Pagode e Samba",          det: "Pagode e samba pra animar a tarde" },
-  { ini: 16, fim: 18, nome: "Brega e Seresta",         det: "Brega e seresta" },
-  { ini: 18, fim: 20, nome: "Hora do Arrocha",        det: "Só os tops do arrocha, do Sua Música" },
-  { ini: 20, fim: 22, nome: "Anos 80 e 90",            det: "Sucessos dos anos 80 e 90" },
-  { ini: 22, fim: 24, nome: "Flashback Internacional", det: "Clássicos internacionais" }
+  { ini: 0,  fim: 2,  nome: "Gospel",              det: "Hinos e louvor pra madrugada" },
+  { ini: 2,  fim: 4,  nome: "Católicas",           det: "Música católica e fé" },
+  { ini: 4,  fim: 8,  nome: "Forró",               det: "Forró pra começar o dia" },
+  { ini: 8,  fim: 10, nome: "Hora do Brega",       det: "Brega e seresta" },
+  { ini: 10, fim: 12, nome: "Arrocha",             det: "Só os tops do arrocha" },
+  { ini: 12, fim: 16, nome: "Forró das Antigas",   det: "Forró pé de serra e clássicos" },
+  { ini: 16, fim: 18, nome: "Sertanejo",           det: "Sertanejo e modão" },
+  { ini: 18, fim: 20, nome: "Flashback",           det: "Clássicos dos anos 70, 80 e 90" },
+  { ini: 20, fim: 21, nome: "Pagode e Samba",      det: "Pagode e samba pra animar a noite" },
+  { ini: 21, fim: 22, nome: "MPB",                 det: "Música popular brasileira" },
+  { ini: 22, fim: 24, nome: "Românticas BR",       det: "Românticas brasileiras pra fechar a noite" }
 ];
 
 /* ===== Relógio de Penaforte (America/Sao_Paulo) ===== */
@@ -694,30 +693,28 @@ if (CONFIG.streamUrl) {
    Dentro de cada bloco, a estação troca de hora em hora.
    ============================================================ */
 const GRADE_AUTOMATICA = [
-  { ini: 0,  fim: 2,  nome: "Hora do Forró", estilo: "Os forrós mais tocados",
-    estacoes: [25, 25] },                 /* Saudade, Antena 1 (fundo) */
-  { ini: 2,  fim: 4,  nome: "Românticas Antigas", estilo: "Românticas de ontem",
-    estacoes: [27, 27] },                  /* Saudade, Brega */
-  { ini: 4,  fim: 6,  nome: "Música Religiosa", estilo: "Gospel e fé",
-    estacoes: [28, 28] },                   /* Gospel FM, Canção Nova */
-  { ini: 6,  fim: 8,  nome: "Forró das Antigas", estilo: "Forró pé de serra e clássicos",
-    estacoes: [29, 29] },                  /* Forró das Antigas, Asa Branca */
-  { ini: 8,  fim: 10, nome: "Sertanejo", estilo: "Sertanejo e modão",
-    estacoes: [30, 30] },                  /* Sertaneja Pop, Salgueiro */
-  { ini: 10, fim: 12, nome: "Piseiro e Forró Atual", estilo: "Piseiro e forró do momento",
-    estacoes: [31, 31] },                 /* Piseiro 24h, Asa Branca */
-  { ini: 12, fim: 14, nome: "MPB", estilo: "Música popular brasileira",
-    estacoes: [21, 15] },                 /* MPB 24h, Antena 1 */
-  { ini: 14, fim: 16, nome: "Pagode e Samba", estilo: "Pagode e samba pra animar a tarde",
-    estacoes: [32, 32] },                 /* Pagode e Samba 24h */
-  { ini: 16, fim: 18, nome: "Brega e Seresta", estilo: "Brega e seresta",
-    estacoes: [33, 33] },                   /* Brega 24h nas duas horas */
-  { ini: 18, fim: 20, nome: "Hora do Arrocha", estilo: "Só os tops do arrocha",
-    estacoes: [24, 24] },                 /* Piseiro/Forró 24h, Salgueiro */
-  { ini: 20, fim: 22, nome: "Anos 80 e 90", estilo: "Sucessos dos anos 80 e 90",
-    estacoes: [26, 26] },                 /* Anos 80/90 24h, Saudade */
-  { ini: 22, fim: 24, nome: "Flashback Internacional", estilo: "Clássicos internacionais",
-    estacoes: [26, 26] }                  /* Saudade, Antena 1 */
+  { ini: 0,  fim: 2,  nome: "Gospel", estilo: "Hinos e louvor",
+    estacoes: [28, 28] },
+  { ini: 2,  fim: 4,  nome: "Católicas", estilo: "Música católica e fé",
+    estacoes: [5, 3] },
+  { ini: 4,  fim: 8,  nome: "Forró", estilo: "Forró pra começar o dia",
+    estacoes: [25, 25] },
+  { ini: 8,  fim: 10, nome: "Hora do Brega", estilo: "Brega e seresta",
+    estacoes: [33, 33] },
+  { ini: 10, fim: 12, nome: "Arrocha", estilo: "Só os tops do arrocha",
+    estacoes: [24, 24] },
+  { ini: 12, fim: 16, nome: "Forró das Antigas", estilo: "Forró pé de serra e clássicos",
+    estacoes: [29, 29] },
+  { ini: 16, fim: 18, nome: "Sertanejo", estilo: "Sertanejo e modão",
+    estacoes: [30, 30] },
+  { ini: 18, fim: 20, nome: "Flashback", estilo: "Clássicos dos anos 70, 80 e 90",
+    estacoes: [26, 26] },
+  { ini: 20, fim: 21, nome: "Pagode e Samba", estilo: "Pagode e samba pra animar a noite",
+    estacoes: [32] },
+  { ini: 21, fim: 22, nome: "MPB", estilo: "Música popular brasileira",
+    estacoes: [21] },
+  { ini: 22, fim: 24, nome: "Românticas BR", estilo: "Românticas brasileiras",
+    estacoes: [16, 16] }
 ];
 /* Estações de notícias que também fazem parte da grade em rodízio
    de meia em meia hora no bloco Jornal da Noite: Tupi (9),
