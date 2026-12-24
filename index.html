@@ -243,6 +243,22 @@
     <audio id="audio" preload="none"></audio>
   </div>
 
+
+  <!-- ===== NOTICIAS DE FUTEBOL ===== -->
+  <section id="noticiasFutebol">
+    <h2>📰 Notícias de futebol</h2>
+    <div id="noticiasFutebolBox" style="background:rgba(10,25,60,.65);border:1px solid rgba(80,180,255,.35);border-radius:16px;padding:12px 14px">
+      <p style="text-align:center;opacity:.8">Carregando as manchetes…</p>
+    </div>
+  </section>
+<script>
+fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://ge.globo.com/rss/ge/futebol/"))
+.then(r=>r.json()).then(d=>{
+  document.getElementById("noticiasFutebolBox").innerHTML=d.items.slice(0,5).map(n=>
+   `<div style="padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08)"><b>${n.title}</b></div>`).join("");
+}).catch(()=>{document.getElementById("noticiasFutebolBox").innerHTML="<p style='text-align:center'>Manchetes indisponíveis no momento.</p>";});
+</script>
+
   <!-- ===== TEMPO EM PENAFORTE (só na tela, 24 horas) ===== -->
   <section>
     <h2>🌤️ Tempo em Penaforte</h2>
