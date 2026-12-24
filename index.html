@@ -468,7 +468,8 @@ const OUTRAS_RADIOS = [
   ["MPB 24h","Música 24 horas","https://playerservices.streamtheworld.com/api/livestream-redirect/ALPHAMPBAAC.aac"],
   ["Anos 80 e 90 24h","Música 24 horas","https://cast.mgtradio.net/radio/8100/aac"],
   ["Flashback 24h","Música 24 horas","https://server01.ouvir.radio.br:8018/stream"],
-  ["Arrocha 24h","Arrocha 24 horas","https://sonicpanel.oficialserver.com/8202/stream"]
+  ["Arrocha 24h","Arrocha 24 horas","https://sonicpanel.oficialserver.com/8202/stream"],
+  ["Forró Web 24h","Forró 24 horas","https://paineldj.com.br:20120/stream"]
 ];
 /* Dois players: o comum e o que le o som de verdade pras ondas
    baterem com a musica. So usa o que le nas estacoes que permitem
@@ -685,8 +686,8 @@ if (CONFIG.streamUrl) {
    Dentro de cada bloco, a estação troca de hora em hora.
    ============================================================ */
 const GRADE_AUTOMATICA = [
-  { ini: 0,  fim: 2,  nome: "Hora do Forró", estilo: "Os forrós mais tocados", playlist: "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-forro-web-radio-penaforte-24",
-    estacoes: [24, 24] },                 /* Saudade, Antena 1 (fundo) */
+  { ini: 0,  fim: 2,  nome: "Hora do Forró", estilo: "Os forrós mais tocados",
+    estacoes: [25, 25] },                 /* Saudade, Antena 1 (fundo) */
   { ini: 2,  fim: 4,  nome: "Românticas Antigas", estilo: "Românticas de ontem",
     estacoes: [16, 1] },                  /* Saudade, Brega */
   { ini: 4,  fim: 6,  nome: "Música Religiosa", estilo: "Gospel e fé",
