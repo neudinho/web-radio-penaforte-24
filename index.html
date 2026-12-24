@@ -254,8 +254,11 @@
 <script>
 fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://ge.globo.com/rss/ge/futebol/"))
 .then(r=>r.json()).then(d=>{
-  document.getElementById("noticiasFutebolBox").innerHTML=d.items.slice(0,5).map(n=>
-   `<div style="padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08)"><b>${n.title}</b></div>`).join("");
+  document.getElementById("noticiasFutebolBox").innerHTML=d.items.slice(0,5).map((n,i)=>{
+   const txt=(n.description||"").replace(/<a[^>]*>[\s\S]*?<\/a>/g,"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+   return `<div style="padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08)"><b>${n.title}</b>
+   <p id="nfTxt${i}" style="display:none;opacity:.9;margin-top:6px">${txt}</p>
+   <button onclick="const e=document.getElementById('nfTxt${i}');e.style.display=e.style.display==='none'?'block':'none';this.textContent=e.style.display==='none'?'Ler a notícia ▾':'Fechar ▴'" style="background:#ffd21f;color:#111;border:0;border-radius:10px;padding:6px 12px;font-weight:700;margin-top:6px">Ler a notícia ▾</button></div>`;}).join("");
 }).catch(()=>{document.getElementById("noticiasFutebolBox").innerHTML="<p style='text-align:center'>Manchetes indisponíveis no momento.</p>";});
 </script>
 
