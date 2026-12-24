@@ -287,27 +287,6 @@
   </div>
 
 
-  <!-- ===== HORA DO FORRO (18h, playlist Sua Musica) ===== -->
-  <section id="horadoforro">
-    <h2>🪗 Hora do Forró</h2>
-    <div class="banner">
-      <h3>Todo dia, das 18h às 20h 🎶</h3>
-      <p>Os forrós mais tocados do momento, direto da nossa playlist — sem propaganda de outra rádio.</p>
-      <button id="btnHoraForro" style="margin-top:12px;background:#ffd400;color:#071633;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer">▶ Ouvir a Hora do Forró</button>
-    </div>
-  </section>
-
-
-  <!-- ===== HORA DO ARROCHA (22h, playlist Sua Musica) ===== -->
-  <section id="horadoarrocha">
-    <h2>🎤 Hora do Arrocha</h2>
-    <div class="banner">
-      <h3>Todo dia, das 22h às 24h 🎶</h3>
-      <p>Só os tops do arrocha: Pablo, Toque Dez, Tayrone, Silvano Sales e outros desse nível — sem propaganda de outra rádio.</p>
-      <button id="btnHoraArrocha" style="margin-top:12px;background:#ffd400;color:#071633;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:800;cursor:pointer">▶ Ouvir a Hora do Arrocha</button>
-    </div>
-  </section>
-
   <!-- ===== PROGRAMAÇÃO ===== -->
   <section id="programacao">
     <h2>📻 Programação do dia</h2>
@@ -1030,22 +1009,6 @@ document.querySelectorAll(".pasta-cantor").forEach(btn => {
     document.getElementById("topCdsFrame").src = btn.dataset.url;
     document.getElementById("topCdsOverlay").style.display = "flex";
   });
-});
-document.getElementById("btnHoraForro").addEventListener("click", () => {
-  topCdsEstavaTocando = tocando;
-  pausouNaMao = true;
-  pararTudo();
-  document.getElementById("topCdsTitulo").textContent = "🪗 Hora do Forró";
-  document.getElementById("topCdsFrame").src = "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-forro-web-radio-penaforte-24";
-  document.getElementById("topCdsOverlay").style.display = "flex";
-});
-document.getElementById("btnHoraArrocha").addEventListener("click", () => {
-  topCdsEstavaTocando = tocando;
-  pausouNaMao = true;
-  pararTudo();
-  document.getElementById("topCdsTitulo").textContent = "🎤 Hora do Arrocha";
-  document.getElementById("topCdsFrame").src = "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-arrocha-web-radio-penaforte-24";
-  document.getElementById("topCdsOverlay").style.display = "flex";
 });
 document.getElementById("btnFecharTopCds").addEventListener("click", () => {
   document.getElementById("topCdsFrame").src = "about:blank";
