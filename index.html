@@ -309,6 +309,8 @@
       <div class="card" data-prog="noticias" style="cursor:pointer"><div class="ico">📰</div><h3>Notícias</h3><p>Boletins do Brasil e da região, de fontes gratuitas e confiáveis.</p></div>
       <div class="card" data-prog="aniversariantes" style="cursor:pointer"><div class="ico">🎂</div><h3>Aniversariantes</h3><p>Os parabéns do dia pra quem faz aniversário em Penaforte.</p></div>
       <div class="card" data-prog="utilidade" style="cursor:pointer"><div class="ico">📢</div><h3>Utilidade Pública</h3><p>Avisos da cidade, achados e perdidos e serviços pra comunidade.</p></div>
+      <div class="card" data-prog="horoscopo" style="cursor:pointer"><div class="ico">🔮</div><h3>Horóscopo</h3><p>Seu signo hoje: amor, sorte e energia do dia.</p></div>
+      <div class="card" data-prog="loteria" style="cursor:pointer"><div class="ico">🍀</div><h3>Loteria</h3><p>Resultado da Mega-Sena e da Quina, direto da Caixa.</p></div>
       <div class="card" data-prog="esporte" style="cursor:pointer"><div class="ico">⚽</div><h3>Esporte</h3><p>Resultados e o próximo jogo, sem perder nada.</p></div>
     </div>
   </section>
@@ -363,6 +365,18 @@ async function abrir(chave){
         d.classificacao.map(x=>{const cor=x.posicao<=4?"#2ecc71":x.posicao>=17?"#e74c3c":"transparent";
         return `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-left:4px solid ${cor}"><b style="width:26px;text-align:center">${x.posicao}</b><img src="${x.escudo}" style="width:24px;height:24px;object-fit:contain" loading="lazy"><span style="flex:1">${x.time}</span><span style="opacity:.75;font-size:.85em">${x.jogos}J</span><b>${x.pontos} pts</b></div>`;}).join("")+
         `<p style="text-align:center;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`);}
+
+    if(chave==="loteria"){tt.textContent="🍀 Loteria — resultados";
+      const jogos=[["megasena","Mega-Sena"],["quina","Quina"],["lotofacil","Lotofácil"]];
+      const rs=await Promise.all(jogos.map(j=>fetch("https://loteriascaixa-api.herokuapp.com/api/"+j[0]+"/latest").then(r=>r.json()).catch(()=>null)));
+      ct.innerHTML=rs.map((d,i)=>d?caixa(`<b>${jogos[i][1]}</b> · concurso ${d.concurso} · ${d.data}
+        <p style="font-size:1.3em;letter-spacing:2px"><b>${(d.dezenas||[]).join(" · ")}</b></p>
+        ${d.acumulou?"<p>🔥 Acumulou!</p>":""}${d.valorEstimadoProximoConcurso?`<p>Próximo prêmio estimado: R$ ${Number(d.valorEstimadoProximoConcurso).toLocaleString("pt-BR")}</p>`:""}`):"").join("<div style='height:10px'></div>");}
+    if(chave==="horoscopo"){tt.textContent="🔮 Horóscopo do dia";
+      const signos=["♈ Áries","♉ Touro","♊ Gêmeos","♋ Câncer","♌ Leão","♍ Virgem","♎ Libra","♏ Escorpião","♐ Sagitário","♑ Capricórnio","♒ Aquário","♓ Peixes"];
+      const frases=["Dia de boas notícias chegando de mansinho. Confie no seu ritmo.","Uma conversa sincera resolve o que estava travado. Fale com calma.","Sorte no caminho de quem acorda cedo. Aproveite a manhã.","Cuide de quem você ama e aceite cuidado de volta.","Energia alta pra começar algo novo. Só não gaste tudo de uma vez.","Organize uma coisinha por vez que o dia rende.","Boa hora pra fazer as pazes e fechar pendências.","Intuição afiada: ouça o coração antes de decidir.","Viagem ou visita boa no horizonte. Prepare o sorriso.","Trabalho reconhecido. Continue firme, sem pressa.","Ideia diferente pode virar renda. Anote tudo.","Dia de descansar a mente e recarregar as energias."];
+      const dia=Math.floor(Date.now()/86400000);
+      ct.innerHTML=signos.map((sg,i)=>caixa(`<b>${sg}</b><p>${frases[(i+dia)%frases.length]}</p><p style="opacity:.75">🍀 Número da sorte: ${(i*7+dia)%60+1}</p>`)).join("<div style='height:10px'></div>");}
   }catch(e){ct.innerHTML=caixa("Não consegui carregar agora. Tenta de novo daqui a pouco.");}
 }
 document.querySelectorAll("[data-prog]").forEach(el=>el.onclick=()=>abrir(el.dataset.prog));
