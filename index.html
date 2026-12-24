@@ -322,11 +322,9 @@ fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https:
   <!-- ===== PROGRametes ===== -->
   <section>
     <h2>🎙️ Programetes da rádio</h2>
-    <div class="grid">
-      <div class="card" data-prog="hora" style="cursor:pointer"><div class="ico">⏰</div><h3>Hora Certa</h3><p>“Agora em Penaforte são…” de hora em hora, no automático.</p></div>
+    <div class="grid"><h3>Hora Certa</h3><p>“Agora em Penaforte são…” de hora em hora, no automático.</p></div>
       <div class="card" data-prog="tempo" style="cursor:pointer"><div class="ico">🌤️</div><h3>Previsão do Tempo</h3><p>Temperatura, chuva e o pôr do sol da nossa cidade, todo dia.</p></div>
-      <div class="card" data-prog="noticias" style="cursor:pointer"><div class="ico">📰</div><h3>Notícias</h3><p>Boletins do Brasil e da região, de fontes gratuitas e confiáveis.</p></div>
-      <div class="card" data-prog="aniversariantes" style="cursor:pointer"><div class="ico">🎂</div><h3>Aniversariantes</h3><p>Os parabéns do dia pra quem faz aniversário em Penaforte.</p></div>
+      <div class="card" data-prog="noticias" style="cursor:pointer"><div class="ico">📰</div><h3>Notícias</h3><p>Boletins do Brasil e da região, de fontes gratuitas e confiáveis.</p></div><h3>Aniversariantes</h3><p>Os parabéns do dia pra quem faz aniversário em Penaforte.</p></div>
       <div class="card" data-prog="utilidade" style="cursor:pointer"><div class="ico">📢</div><h3>Utilidade Pública</h3><p>Avisos da cidade, achados e perdidos e serviços pra comunidade.</p></div>
       <div class="card" data-prog="horoscopo" style="cursor:pointer"><div class="ico">🔮</div><h3>Horóscopo</h3><p>Seu signo hoje: amor, sorte e energia do dia.</p></div>
       <div class="card" data-prog="loteria" style="cursor:pointer"><div class="ico">🍀</div><h3>Loteria</h3><p>Resultado da Mega-Sena e da Quina, direto da Caixa.</p></div>
@@ -379,7 +377,7 @@ async function abrir(chave){
       ct.innerHTML=caixa(`<p>💵 Dólar: <b>R$ ${Number(c.USDBRL.bid).toFixed(2).replace(".",",")}</b></p>
       <p>💶 Euro: <b>R$ ${Number(c.EURBRL.bid).toFixed(2).replace(".",",")}</b></p>
       ${g?`<p>⛽ Gasolina no Ceará: <b>R$ ${g.dados.GASOLINA.por_uf.CE.preco.toFixed(2).replace(".",",")}</b> (média ANP) · Brasil R$ ${g.dados.GASOLINA.brasil.preco.toFixed(2).replace(".",",")}</p>
-      <p>🌽 Etanol no Ceará: <b>R$ ${g.dados.ETANOL.por_uf.CE.preco.toFixed(2).replace(".",",")}</b></p>`:""}
+      <p>🌽 Etanol no Ceará: <b>R$ ${g.dados.ETANOL_H.por_uf.CE.preco.toFixed(2).replace(".",",")}</b></p>`:""}
       ${prox?`<p>📅 Próximo feriado: <b>${prox.name}</b> — ${prox.date.split("-").reverse().join("/")} (${prox.weekday})</p>`:""}`);}
     if(chave==="esporte"){tt.textContent="⚽ Tabela do Brasileirão";
       const d=await fetch("tabela.json?v="+Date.now()).then(r=>r.json());
