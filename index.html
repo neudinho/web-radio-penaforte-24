@@ -304,39 +304,69 @@
   <section>
     <h2>🎙️ Programetes da rádio</h2>
     <div class="grid">
-      <div class="card"><div class="ico">⏰</div><h3>Hora Certa</h3><p>“Agora em Penaforte são…” de hora em hora, no automático.</p></div>
-      <div class="card"><div class="ico">🌤️</div><h3>Previsão do Tempo</h3><p>Temperatura, chuva e o pôr do sol da nossa cidade, todo dia.</p></div>
-      <div class="card"><div class="ico">📰</div><h3>Notícias</h3><p>Boletins do Brasil e da região, de fontes gratuitas e confiáveis.</p></div>
-      <div class="card"><div class="ico">🎂</div><h3>Aniversariantes</h3><p>Os parabéns do dia pra quem faz aniversário em Penaforte.</p></div>
-      <div class="card"><div class="ico">📢</div><h3>Utilidade Pública</h3><p>Avisos da cidade, achados e perdidos e serviços pra comunidade.</p></div>
-      <div class="card"><div class="ico">⚽</div><h3>Esporte</h3><p>Resultados e o próximo jogo, sem perder nada.</p></div>
+      <div class="card" data-prog="hora" style="cursor:pointer"><div class="ico">⏰</div><h3>Hora Certa</h3><p>“Agora em Penaforte são…” de hora em hora, no automático.</p></div>
+      <div class="card" data-prog="tempo" style="cursor:pointer"><div class="ico">🌤️</div><h3>Previsão do Tempo</h3><p>Temperatura, chuva e o pôr do sol da nossa cidade, todo dia.</p></div>
+      <div class="card" data-prog="noticias" style="cursor:pointer"><div class="ico">📰</div><h3>Notícias</h3><p>Boletins do Brasil e da região, de fontes gratuitas e confiáveis.</p></div>
+      <div class="card" data-prog="aniversariantes" style="cursor:pointer"><div class="ico">🎂</div><h3>Aniversariantes</h3><p>Os parabéns do dia pra quem faz aniversário em Penaforte.</p></div>
+      <div class="card" data-prog="utilidade" style="cursor:pointer"><div class="ico">📢</div><h3>Utilidade Pública</h3><p>Avisos da cidade, achados e perdidos e serviços pra comunidade.</p></div>
+      <div class="card" data-prog="esporte" style="cursor:pointer"><div class="ico">⚽</div><h3>Esporte</h3><p>Resultados e o próximo jogo, sem perder nada.</p></div>
     </div>
   </section>
 
 
 
-  <!-- ===== TABELA DO BRASILEIRAO ===== -->
-  <section id="tabela">
-    <h2>⚽ Tabela do Brasileirão</h2>
-    <div id="tabelaBox" style="background:rgba(10,25,60,.65);border:1px solid rgba(80,180,255,.35);border-radius:16px;padding:10px 12px">
-      <p style="text-align:center;opacity:.8">Carregando a tabela…</p>
-    </div>
-  </section>
+
+
+<div id="progOverlay" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(3,10,30,.96);overflow:auto;padding:16px">
+  <div style="max-width:560px;margin:0 auto">
+    <button id="progFechar" style="background:#ffd21f;color:#111;border:0;border-radius:12px;padding:12px 18px;font-weight:700;width:100%;margin-bottom:14px">✕ Voltar pra rádio</button>
+    <h2 id="progTitulo" style="color:#fff"></h2>
+    <div id="progConteudo" style="color:#eaf2ff"></div>
+  </div>
+</div>
 <script>
-fetch("tabela.json?v="+Date.now()).then(r=>r.json()).then(d=>{
-  const linhas=d.classificacao.map(c=>{
-    const cor=c.posicao<=4?"#2ecc71":c.posicao>=17?"#e74c3c":"transparent";
-    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-left:4px solid ${cor}">
-      <b style="width:26px;text-align:center">${c.posicao}</b>
-      <img src="${c.escudo}" alt="" style="width:24px;height:24px;object-fit:contain" loading="lazy">
-      <span style="flex:1">${c.time}</span>
-      <span style="opacity:.75;font-size:.85em">${c.jogos}J</span>
-      <b style="width:38px;text-align:right">${c.pontos} pts</b></div>`;
-  }).join("");
-  document.getElementById("tabelaBox").innerHTML=
-    `<p style="text-align:center;margin:4px 0 8px;opacity:.85">${d.campeonato} ${d.temporada}</p>`+linhas+
-    `<p style="text-align:center;margin:8px 0 2px;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`;
-}).catch(()=>{document.getElementById("tabelaBox").innerHTML="<p style='text-align:center'>Tabela indisponível no momento.</p>";});
+(function(){
+const ov=document.getElementById("progOverlay"),tt=document.getElementById("progTitulo"),ct=document.getElementById("progConteudo");
+document.getElementById("progFechar").onclick=()=>ov.style.display="none";
+const caixa=h=>`<div style="background:rgba(10,25,60,.8);border:1px solid rgba(80,180,255,.35);border-radius:16px;padding:14px">${h}</div>`;
+async function abrir(chave){
+  ov.style.display="block"; ct.innerHTML=caixa("Carregando…");
+  try{
+    if(chave==="hora"){tt.textContent="⏰ Hora Certa";
+      const d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+      ct.innerHTML=caixa(`<p style="font-size:2em;text-align:center"><b>${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}</b></p><p style="text-align:center">A mulher da rádio anuncia o horário de 15 em 15 minutos, com a música baixando pra ela falar.</p>`);}
+    if(chave==="tempo"){tt.textContent="🌤️ Previsão do Tempo — Penaforte";
+      const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-7.82&longitude=-39.07&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=America%2FSao_Paulo&forecast_days=1");
+      const d=await r.json();
+      ct.innerHTML=caixa(`<p style="font-size:2.4em;text-align:center"><b>${Math.round(d.current.temperature_2m)}°C</b></p>
+      <p>🔺 Máxima ${Math.round(d.daily.temperature_2m_max[0])}° · 🔻 Mínima ${Math.round(d.daily.temperature_2m_min[0])}°</p>
+      <p>🌧️ Chuva hoje: ${d.daily.precipitation_probability_max[0]}%${d.current.precipitation>0?" · <b>Chovendo agora</b>":""}</p>
+      <p>💧 Umidade ${d.current.relative_humidity_2m}% · 💨 Vento ${Math.round(d.current.wind_speed_10m)} km/h</p>
+      <p>🌇 Pôr do sol às ${d.daily.sunset[0].slice(11,16)}</p>`);}
+    if(chave==="noticias"){tt.textContent="📰 Notícias";
+      const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://agenciabrasil.ebc.com.br/rss/geral/feed.xml"));
+      const d=await r.json();
+      ct.innerHTML=d.items.slice(0,8).map(n=>caixa(`<b>${n.title}</b><p style="opacity:.8">${(n.description||"").replace(/<[^>]*>/g,"").slice(0,160)}…</p>`)).join("<div style='height:10px'></div>");}
+    if(chave==="aniversariantes"){tt.textContent="🎂 Aniversariantes";
+      ct.innerHTML=caixa("<p>Os parabéns do dia pra quem faz aniversário em Penaforte entram aqui e nos programetes da rádio. 🎉</p>");}
+    if(chave==="utilidade"){tt.textContent="📢 Utilidade Pública";
+      const [c,f]=await Promise.all([fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL").then(r=>r.json()),
+        fetch("https://brasilapi.com.br/api/feriados/v1/"+new Date().getFullYear()).then(r=>r.json())]);
+      const hoje=new Date().toISOString().slice(0,10);
+      const prox=f.find(x=>x.date>=hoje);
+      ct.innerHTML=caixa(`<p>💵 Dólar: <b>R$ ${Number(c.USDBRL.bid).toFixed(2).replace(".",",")}</b></p>
+      <p>💶 Euro: <b>R$ ${Number(c.EURBRL.bid).toFixed(2).replace(".",",")}</b></p>
+      ${prox?`<p>📅 Próximo feriado: <b>${prox.name}</b> — ${prox.date.split("-").reverse().join("/")} (${prox.weekday})</p>`:""}`);}
+    if(chave==="esporte"){tt.textContent="⚽ Tabela do Brasileirão";
+      const d=await fetch("tabela.json?v="+Date.now()).then(r=>r.json());
+      ct.innerHTML=caixa(`<p style="text-align:center;opacity:.85">${d.campeonato} ${d.temporada}</p>`+
+        d.classificacao.map(x=>{const cor=x.posicao<=4?"#2ecc71":x.posicao>=17?"#e74c3c":"transparent";
+        return `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-left:4px solid ${cor}"><b style="width:26px;text-align:center">${x.posicao}</b><img src="${x.escudo}" style="width:24px;height:24px;object-fit:contain" loading="lazy"><span style="flex:1">${x.time}</span><span style="opacity:.75;font-size:.85em">${x.jogos}J</span><b>${x.pontos} pts</b></div>`;}).join("")+
+        `<p style="text-align:center;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`);}
+  }catch(e){ct.innerHTML=caixa("Não consegui carregar agora. Tenta de novo daqui a pouco.");}
+}
+document.querySelectorAll("[data-prog]").forEach(el=>el.onclick=()=>abrir(el.dataset.prog));
+})();
 </script>
 
   <footer>
