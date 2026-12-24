@@ -1010,15 +1010,6 @@ setInterval(montarProgramacao, 60 * 1000);
 /* Top CDs da semana: playlist do Sua Musica dentro do app */
 const TOP_CDS_URL = "https://suamusica.com.br/playlist/neudinhosantosN/top-cds-da-semana-web-radio-penaforte-24";
 let topCdsEstavaTocando = false;
-document.getElementById("btnTopCds").addEventListener("click", () => {
-  document.getElementById("topCdsTitulo").textContent = "🔥 Top CDs da semana";
-  topCdsEstavaTocando = tocando;
-  pausouNaMao = true;
-  pararTudo();
-  const ov = document.getElementById("topCdsOverlay");
-  document.getElementById("topCdsFrame").src = TOP_CDS_URL;
-  ov.style.display = "flex";
-});
 document.querySelectorAll(".pasta-cantor").forEach(btn => {
   btn.addEventListener("click", () => {
     topCdsEstavaTocando = tocando;
