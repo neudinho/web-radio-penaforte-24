@@ -684,7 +684,7 @@ if (CONFIG.streamUrl) {
    Dentro de cada bloco, a estação troca de hora em hora.
    ============================================================ */
 const GRADE_AUTOMATICA = [
-  { ini: 0,  fim: 2,  nome: "Hora do Arrocha", estilo: "Só os tops do arrocha",
+  { ini: 0,  fim: 2,  nome: "Hora do Arrocha", estilo: "Só os tops do arrocha", playlist: "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-arrocha-web-radio-penaforte-24",
     estacoes: [16, 15] },                 /* Saudade, Antena 1 (fundo) */
   { ini: 2,  fim: 4,  nome: "Românticas Antigas", estilo: "Românticas de ontem",
     estacoes: [16, 1] },                  /* Saudade, Brega */
@@ -702,7 +702,7 @@ const GRADE_AUTOMATICA = [
     estacoes: [19, 19] },                 /* Pagode e Samba 24h */
   { ini: 16, fim: 18, nome: "Brega e Seresta", estilo: "Brega e seresta",
     estacoes: [1, 1] },                   /* Brega 24h nas duas horas */
-  { ini: 18, fim: 20, nome: "Hora do Forró", estilo: "Os forrós mais tocados",
+  { ini: 18, fim: 20, nome: "Hora do Forró", estilo: "Os forrós mais tocados", playlist: "https://suamusica.com.br/playlist/neudinhosantosN/hora-do-forro-web-radio-penaforte-24",
     estacoes: [20, 17] },                 /* Piseiro/Forró 24h, Salgueiro */
   { ini: 20, fim: 22, nome: "Anos 80 e 90", estilo: "Sucessos dos anos 80 e 90",
     estacoes: [22, 16] },                 /* Anos 80/90 24h, Saudade */
@@ -730,8 +730,17 @@ function tocarGradeAutomatica(){
   modoAutomatico = true;
   pausouNaMao = false;
   const d = agoraPenaforte();
-  const idx = estacaoDaGrade(d);
   const bloco = blocoDaGrade(d);
+  if (bloco.playlist) {
+    pararTudo();
+    document.getElementById("topCdsTitulo").textContent = bloco.nome;
+    document.getElementById("topCdsFrame").src = bloco.playlist;
+    document.getElementById("topCdsOverlay").style.display = "flex";
+    setTocando(true);
+    montarGrade();
+    return;
+  }
+  const idx = estacaoDaGrade(d);
   estacaoAtual = idx;
   const r = OUTRAS_RADIOS[idx];
   tocarStream(r[2], bloco.nome, "Web Rádio Penaforte 24 • " + bloco.estilo, idx);
@@ -1013,8 +1022,8 @@ document.querySelectorAll(".pasta-cantor").forEach(btn => {
 document.getElementById("btnFecharTopCds").addEventListener("click", () => {
   document.getElementById("topCdsFrame").src = "about:blank";
   document.getElementById("topCdsOverlay").style.display = "none";
-  pausouNaMao = false;
-  if (topCdsEstavaTocando) tocarGradeAutomatica();
+  if (blocoDaGrade(agoraPenaforte()).playlist) { pausouNaMao = true; setTocando(false); }
+  else { pausouNaMao = false; if (topCdsEstavaTocando) tocarGradeAutomatica(); }
 });
 </script>
 </body>
