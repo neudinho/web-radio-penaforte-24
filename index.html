@@ -314,6 +314,31 @@
   </section>
 
 
+
+  <!-- ===== TABELA DO BRASILEIRAO ===== -->
+  <section id="tabela">
+    <h2>⚽ Tabela do Brasileirão</h2>
+    <div id="tabelaBox" style="background:rgba(10,25,60,.65);border:1px solid rgba(80,180,255,.35);border-radius:16px;padding:10px 12px">
+      <p style="text-align:center;opacity:.8">Carregando a tabela…</p>
+    </div>
+  </section>
+<script>
+fetch("tabela.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+  const linhas=d.classificacao.map(c=>{
+    const cor=c.posicao<=4?"#2ecc71":c.posicao>=17?"#e74c3c":"transparent";
+    return `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-left:4px solid ${cor}">
+      <b style="width:26px;text-align:center">${c.posicao}</b>
+      <img src="${c.escudo}" alt="" style="width:24px;height:24px;object-fit:contain" loading="lazy">
+      <span style="flex:1">${c.time}</span>
+      <span style="opacity:.75;font-size:.85em">${c.jogos}J</span>
+      <b style="width:38px;text-align:right">${c.pontos} pts</b></div>`;
+  }).join("");
+  document.getElementById("tabelaBox").innerHTML=
+    `<p style="text-align:center;margin:4px 0 8px;opacity:.85">${d.campeonato} ${d.temporada}</p>`+linhas+
+    `<p style="text-align:center;margin:8px 0 2px;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`;
+}).catch(()=>{document.getElementById("tabelaBox").innerHTML="<p style='text-align:center'>Tabela indisponível no momento.</p>";});
+</script>
+
   <footer>
     <b>Web Rádio Penaforte 24</b> — a voz da nossa cidade<br>
     Uma produção <b>ND Produções</b> • Penaforte-CE
