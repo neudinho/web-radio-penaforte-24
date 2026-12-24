@@ -787,7 +787,7 @@ function ligarReforcoVoz(){
     if (reforcoVozLigado) return;
     reforcoVozLigado = true;
     const ganho = ctxSom.createGain();
-    ganho.gain.value = 1.6;
+    ganho.gain.value = 2.6;
     const compressor = ctxSom.createDynamicsCompressor();
     compressor.threshold.value = -14;
     compressor.ratio.value = 8;
@@ -839,7 +839,7 @@ let ultimaVinheta = "";
 function tocarVinheta(depois) {
   falandoProgramete = true;
   const volumeAntes = audio.volume;
-  const alvo = volumeAntes * 0.4;  /* musica de fundo audivel, voz por cima */
+  const alvo = volumeAntes * 0.25;  /* musica de fundo audivel, voz por cima */
   let passo = 0;
   const baixar = setInterval(() => {
     passo++;
@@ -876,7 +876,7 @@ let ultimoQuarto = "";
 function tocarHorarioQuarto(d) {
   falandoProgramete = true;
   const volumeAntes = audio.volume;
-  const alvo = volumeAntes * 0.4;
+  const alvo = volumeAntes * 0.25;
   let passo = 0;
   const baixar = setInterval(() => {
     passo++;
@@ -912,7 +912,7 @@ function tocarHorarioQuarto(d) {
 function tocarMeiaHora(d, depois) {
   falandoProgramete = true;
   const volumeAntes = audio.volume;
-  const alvo = volumeAntes * 0.4;
+  const alvo = volumeAntes * 0.25;
   let passo = 0;
   const baixar = setInterval(() => {
     passo++;
