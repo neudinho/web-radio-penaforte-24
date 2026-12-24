@@ -352,19 +352,25 @@ async function abrir(chave){
     if(chave==="aniversariantes"){tt.textContent="🎂 Aniversariantes";
       ct.innerHTML=caixa("<p>Os parabéns do dia pra quem faz aniversário em Penaforte entram aqui e nos programetes da rádio. 🎉</p>");}
     if(chave==="utilidade"){tt.textContent="📢 Utilidade Pública";
-      const [c,f]=await Promise.all([fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL").then(r=>r.json()),
-        fetch("https://brasilapi.com.br/api/feriados/v1/"+new Date().getFullYear()).then(r=>r.json())]);
+      const [c,f,g]=await Promise.all([fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL").then(r=>r.json()),
+        fetch("https://brasilapi.com.br/api/feriados/v1/"+new Date().getFullYear()).then(r=>r.json()),
+        fetch("https://painelcommodities.com.br/api/v1/combustiveis.json").then(r=>r.json()).catch(()=>null)]);
       const hoje=new Date().toISOString().slice(0,10);
       const prox=f.find(x=>x.date>=hoje);
       ct.innerHTML=caixa(`<p>💵 Dólar: <b>R$ ${Number(c.USDBRL.bid).toFixed(2).replace(".",",")}</b></p>
       <p>💶 Euro: <b>R$ ${Number(c.EURBRL.bid).toFixed(2).replace(".",",")}</b></p>
+      ${g?`<p>⛽ Gasolina no Ceará: <b>R$ ${g.dados.GASOLINA.por_uf.CE.preco.toFixed(2).replace(".",",")}</b> (média ANP) · Brasil R$ ${g.dados.GASOLINA.brasil.preco.toFixed(2).replace(".",",")}</p>
+      <p>🌽 Etanol no Ceará: <b>R$ ${g.dados.ETANOL.por_uf.CE.preco.toFixed(2).replace(".",",")}</b></p>`:""}
       ${prox?`<p>📅 Próximo feriado: <b>${prox.name}</b> — ${prox.date.split("-").reverse().join("/")} (${prox.weekday})</p>`:""}`);}
     if(chave==="esporte"){tt.textContent="⚽ Tabela do Brasileirão";
       const d=await fetch("tabela.json?v="+Date.now()).then(r=>r.json());
+      const esp=await fetch("esporte.json?v="+Date.now()).then(r=>r.json()).catch(()=>null);
       ct.innerHTML=caixa(`<p style="text-align:center;opacity:.85">${d.campeonato} ${d.temporada}</p>`+
         d.classificacao.map(x=>{const cor=x.posicao<=4?"#2ecc71":x.posicao>=17?"#e74c3c":"transparent";
         return `<div style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);border-left:4px solid ${cor}"><b style="width:26px;text-align:center">${x.posicao}</b><img src="${x.escudo}" style="width:24px;height:24px;object-fit:contain" loading="lazy"><span style="flex:1">${x.time}</span><span style="opacity:.75;font-size:.85em">${x.jogos}J</span><b>${x.pontos} pts</b></div>`;}).join("")+
-        `<p style="text-align:center;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`);}
+        `<p style="text-align:center;font-size:.8em;opacity:.65">Verde: Libertadores · Vermelho: rebaixamento</p>`)+
+      (esp?`<h3 style="margin:16px 0 8px">⚽ ${esp.rodada_status==="encerrada"?"Última rodada":"Próximos jogos"} — ${esp.rodada}</h3>`+caixa(esp.jogos.map(j=>`<div style="display:flex;align-items:center;gap:6px;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.08)"><img src="${j.escudo_m}" style="width:22px;height:22px;object-fit:contain"><span style="flex:1;text-align:right">${j.mandante}</span><b>${j.placar_m??""} x ${j.placar_v??""}</b><span style="flex:1">${j.visitante}</span><img src="${j.escudo_v}" style="width:22px;height:22px;object-fit:contain"></div><p style="text-align:center;font-size:.75em;opacity:.65;margin:2px">${j.data} ${j.hora||""}</p>`).join(""))+
+      `<h3 style="margin:16px 0 8px">🏆 Artilharia</h3>`+caixa(esp.artilharia.map((a,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.08)"><b style="width:24px;text-align:center">${i+1}</b><img src="${a.escudo}" style="width:22px;height:22px;object-fit:contain"><span style="flex:1">${a.nome} <small style="opacity:.7">(${a.time})</small></span><b>${a.gols} gols</b></div>`).join("")):"");}
 
     if(chave==="loteria"){tt.textContent="🍀 Loteria — resultados";
       const jogos=[["megasena","Mega-Sena"],["quina","Quina"],["lotofacil","Lotofácil"]];
