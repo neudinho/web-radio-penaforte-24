@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baixar Web Rádio Penaforte 24</title>
+<style>body{margin:0;font-family:sans-serif;background:#04102e;color:#fff;text-align:center;padding:40px 20px}h1{color:#ffd21f}a{display:inline-block;background:#ffd21f;color:#111;font-weight:800;padding:16px 28px;border-radius:14px;text-decoration:none;font-size:18px}</style></head>
+<body><h1>📻 Web Rádio Penaforte 24</h1><p id="msg">Preparando o aplicativo…</p>
+<a id="btn" style="display:none">⬇️ Baixar o aplicativo</a>
+<script>
+(async()=>{
+ try{
+  const partes=await Promise.all([1,2,3,4].map(i=>fetch("apk-parte"+i+".txt").then(r=>r.text())));
+  const b64=partes.join("").replace(/\s/g,"");
+  const bin=atob(b64);const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
+  const b=document.getElementById("btn");b.href=url;b.download="WebRadioPenaforte24.apk";b.style.display="inline-block";
+  document.getElementById("msg").textContent="Toque no botão pra baixar e instalar:";
+  b.click();
+ }catch(e){document.getElementById("msg").textContent="Não consegui preparar agora. Tenta de novo.";}
+})();
+</script></body></html>
