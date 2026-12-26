@@ -674,10 +674,11 @@ function tocarStream(url, titulo, sub, idx){
         aviso.style.display = "block";
         const ativar = () => {
           audio.muted = false;
+          if (audio.paused) audio.play().catch(()=>{});
           aviso.style.display = "none";
-          document.removeEventListener("pointerdown", ativar);
+          ["pointerdown","touchstart","click","keydown"].forEach(ev=>document.removeEventListener(ev, ativar));
         };
-        document.addEventListener("pointerdown", ativar);
+        ["pointerdown","touchstart","click","keydown"].forEach(ev=>document.addEventListener(ev, ativar));
       }).catch(() => setTocando(false));
     } else {
       document.getElementById("nowSub").textContent = "Não consegui sintonizar agora. Confira a internet ou tente outra estação.";
