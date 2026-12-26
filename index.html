@@ -674,6 +674,8 @@ function tocarStream(url, titulo, sub, idx){
         aviso.style.display = "block";
         const ativar = () => {
           audio.muted = false;
+          audio.volume = document.getElementById("volume").value / 100;
+          if (ctxSom && ctxSom.state === "suspended") ctxSom.resume();
           if (audio.paused) audio.play().catch(()=>{});
           aviso.style.display = "none";
           ["pointerdown","touchstart","click","keydown"].forEach(ev=>document.removeEventListener(ev, ativar));
