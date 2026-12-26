@@ -769,13 +769,13 @@ if (CONFIG.streamUrl) {
   document.getElementById("demoNote").textContent =
     "Programação automática 24 horas no ar: a grade muda sozinha por horário, com hora certa e previsão do tempo. Se o som não começar, toque no play.";
   setTimeout(tocarGradeAutomatica, 0);
-  document.addEventListener("pointerdown", function toqueRetoma(){
+  ["pointerdown","touchstart","touchmove","scroll","wheel"].forEach(ev=>document.addEventListener(ev, function toqueRetoma(){
     if (audio.paused && !pausouNaMao && modoAutomatico) {
       if (ctxSom && ctxSom.state === "suspended") ctxSom.resume();
       audio.muted = false;
       audio.play().then(()=>setTocando(true)).catch(()=>{});
     }
-  });
+  }, {passive:true}));
   document.addEventListener("pointerdown", function primeiroToqueGrade(){
     document.removeEventListener("pointerdown", primeiroToqueGrade);
     if (!tocando && !pausouNaMao && modoAutomatico) tocarGradeAutomatica();
