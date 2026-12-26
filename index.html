@@ -659,6 +659,21 @@ function tocarStream(url, titulo, sub, idx){
   audio.load();
   if (audio === audioLeSom) ligarLeituraSom();
   audio.muted = false;
+  if (audio === audioLeSom) {
+    const urlTentada = url;
+    setTimeout(() => {
+      if (audio === audioLeSom && audio.src === urlTentada && audio.paused && !pausouNaMao) {
+        audio = audioPadrao;
+        audio.volume = volumeAtual;
+        audio.src = urlTentada;
+        audio.load();
+        audio.play().then(() => {
+          document.getElementById("nowSub").textContent = sub;
+          setTocando(true);
+        }).catch(() => {});
+      }
+    }, 6000);
+  }
   audio.play().then(() => {
     document.getElementById("nowSub").textContent = sub;
     setTocando(true);
