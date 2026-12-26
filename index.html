@@ -672,7 +672,7 @@ function tocarStream(url, titulo, sub, idx){
           setTocando(true);
         }).catch(() => {});
       }
-    }, 6000);
+    }, 4000);
   }
   audio.play().then(() => {
     document.getElementById("nowSub").textContent = sub;
@@ -769,6 +769,13 @@ if (CONFIG.streamUrl) {
   document.getElementById("demoNote").textContent =
     "Programação automática 24 horas no ar: a grade muda sozinha por horário, com hora certa e previsão do tempo. Se o som não começar, toque no play.";
   setTimeout(tocarGradeAutomatica, 0);
+  document.addEventListener("pointerdown", function toqueRetoma(){
+    if (audio.paused && !pausouNaMao && modoAutomatico) {
+      if (ctxSom && ctxSom.state === "suspended") ctxSom.resume();
+      audio.muted = false;
+      audio.play().then(()=>setTocando(true)).catch(()=>{});
+    }
+  });
   document.addEventListener("pointerdown", function primeiroToqueGrade(){
     document.removeEventListener("pointerdown", primeiroToqueGrade);
     if (!tocando && !pausouNaMao && modoAutomatico) tocarGradeAutomatica();
